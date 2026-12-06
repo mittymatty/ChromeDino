@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b785wxv4lbhj2"]
+
+[ext_resource type="Texture2D" uid="uid://c8ueni454vj5l" path="res://Assets/Graphics/Cactus1.png" id="1_tajp3"]
+
+[node name="Cactus1" type="Area2D" unique_id=754682661]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2057452835]
+texture_filter = 1
+texture = ExtResource("1_tajp3")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1531863707]
+polygon = PackedVector2Array(-5, 16, 5, 16, 11, 8, 13, 4, 13, 0, 2, -14, -3, -12, -5, -10, -9, -6, -11, -7, -12, -7, -14, -3, -14, 1, -13, 4, -11, 6, -7, 9, -6, 13)

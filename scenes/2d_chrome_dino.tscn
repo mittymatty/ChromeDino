@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://b1gy5ww85jtx3"]
+
+[ext_resource type="Texture2D" uid="uid://bta6aljcli3mb" path="res://Assets/Graphics/ChromeDino.png" id="1_imme7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpeyy"]
+atlas = ExtResource("1_imme7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23jk2"]
+atlas = ExtResource("1_imme7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwu5l"]
+atlas = ExtResource("1_imme7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82w33"]
+atlas = ExtResource("1_imme7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qprpd"]
+atlas = ExtResource("1_imme7")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jws50"]
+atlas = ExtResource("1_imme7")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0xk7"]
+atlas = ExtResource("1_imme7")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8kc8"]
+atlas = ExtResource("1_imme7")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlqbg"]
+atlas = ExtResource("1_imme7")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkhhn"]
+atlas = ExtResource("1_imme7")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ehfsv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpeyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23jk2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwu5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82w33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qprpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jws50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0xk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8kc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlqbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkhhn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="2DChromeDino" type="CharacterBody2D" unique_id=298473168]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1932114041]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_ehfsv")
+frame_progress = 0.81606275
+speed_scale = 5.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=626827638]

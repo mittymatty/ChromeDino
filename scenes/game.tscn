@@ -5,4 +5,5 @@
 [node name="Game" type="Node2D" unique_id=7857185]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=408711593]
+modulate = Color(1, 0.19215687, 0, 1)
 texture = ExtResource("1_uwrxv")

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dyet1maiyvgvo"]
+
+[ext_resource type="Script" uid="uid://cwbkmasljsfhc" path="res://scenes/game/game.gd" id="1_0sr1o"]
+[ext_resource type="Texture2D" uid="uid://cntu8pd5tx7qw" path="res://assets/environment/SideScrollerMap.png" id="2_kelw5"]
+[ext_resource type="PackedScene" uid="uid://b1gy5ww85jtx3" path="res://scenes/dino/dino.tscn" id="3_lfrn8"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mubs4"]
+
+[node name="Game" type="Node2D" unique_id=7857185 node_paths=PackedStringArray("ground", "spawn_obstacle_timeout")]
+script = ExtResource("1_0sr1o")
+ground = NodePath("Ground")
+spawn_obstacle_timeout = NodePath("SpawnObstacleTimeout")
+
+[node name="SpawnObstacleTimeout" type="Timer" parent="." unique_id=1821670791]
+wait_time = 3.0
+autostart = true
+
+[node name="Ground" type="Parallax2D" parent="." unique_id=1122036256]
+scroll_offset = Vector2(-2, -11)
+repeat_size = Vector2(1400, 0)
+autoscroll = Vector2(-160, 0)
+
+[node name="SideScrollerMap" type="Sprite2D" parent="Ground" unique_id=455623564]
+position = Vector2(387, 86)
+texture = ExtResource("2_kelw5")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1993158760]
+zoom = Vector2(2, 2)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1831823421]
+position = Vector2(1, 88)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=615308492]
+position = Vector2(0, 76)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=453260153]
+position = Vector2(1, 5)
+shape = SubResource("WorldBoundaryShape2D_mubs4")
+
+[node name="2DChromeDino" parent="." unique_id=298473168 instance=ExtResource("3_lfrn8")]
+position = Vector2(-180, 62)
+
+[connection signal="timeout" from="SpawnObstacleTimeout" to="." method="_on_spawn_obstacle_timeout"]

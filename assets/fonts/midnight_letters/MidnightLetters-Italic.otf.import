@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://csnmfol1nrail"
-path="res://.godot/imported/MidnightLetters-Italic.otf-4456bd838e511d31930d65b0e2359471.fontdata"
+path="res://.godot/imported/MidnightLetters-Italic.otf-ea11c7bd34bc207c93634c29a1f7b011.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/midnight_letters/MidnightLetters-Italic.otf"
-dest_files=["res://.godot/imported/MidnightLetters-Italic.otf-4456bd838e511d31930d65b0e2359471.fontdata"]
+source_file="res://Assets/fonts/midnight_letters/MidnightLetters-Italic.otf"
+dest_files=["res://.godot/imported/MidnightLetters-Italic.otf-ea11c7bd34bc207c93634c29a1f7b011.fontdata"]
 
 [params]
 

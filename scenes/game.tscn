@@ -1,9 +1,33 @@
 [gd_scene format=3 uid="uid://dyet1maiyvgvo"]
 
-[ext_resource type="Texture2D" uid="uid://c141dvrxxpjdc" path="res://icon.svg" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://b1gy5ww85jtx3" path="res://scenes/dino/dino.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://cntu8pd5tx7qw" path="res://assets/environment/SideScrollerMap.png" id="2_yqjtg"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mubs4"]
 
 [node name="Game" type="Node2D" unique_id=7857185]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=408711593]
-modulate = Color(1, 0.19215687, 0, 1)
-texture = ExtResource("1_uwrxv")
+[node name="Ground" type="Parallax2D" parent="." unique_id=1122036256]
+scroll_offset = Vector2(-2, -11)
+repeat_size = Vector2(1400, 0)
+autoscroll = Vector2(-160, 0)
+
+[node name="SideScrollerMap" type="Sprite2D" parent="Ground" unique_id=455623564]
+position = Vector2(387, 86)
+texture = ExtResource("2_yqjtg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1993158760]
+zoom = Vector2(2, 2)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1831823421]
+position = Vector2(1, 88)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=615308492]
+position = Vector2(0, 76)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=453260153]
+position = Vector2(1, 5)
+shape = SubResource("WorldBoundaryShape2D_mubs4")
+
+[node name="2DChromeDino" parent="." unique_id=298473168 instance=ExtResource("1_uwrxv")]
+position = Vector2(-180, 62)

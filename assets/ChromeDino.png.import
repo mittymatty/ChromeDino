@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cntu8pd5tx7qw"
-path="res://.godot/imported/SideScrollerMap.png-d5406fb4a57d58d8b83c797e6dae683c.ctex"
+uid="uid://bta6aljcli3mb"
+path="res://.godot/imported/ChromeDino.png-8b8521b5e2ecbd3472ba15f1bd3b3be2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Graphics/SideScrollerMap.png"
-dest_files=["res://.godot/imported/SideScrollerMap.png-d5406fb4a57d58d8b83c797e6dae683c.ctex"]
+source_file="res://assets/ChromeDino.png"
+dest_files=["res://.godot/imported/ChromeDino.png-8b8521b5e2ecbd3472ba15f1bd3b3be2.ctex"]
 
 [params]
 

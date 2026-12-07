@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2u5o6f41472l"
-path="res://.godot/imported/Cactus2.png-4372cd338539465a783af6503f970e2f.ctex"
+uid="uid://cntu8pd5tx7qw"
+path="res://.godot/imported/SideScrollerMap.png-8c8aa84ba1b23e46566c53aa5141e360.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Graphics/Cactus2.png"
-dest_files=["res://.godot/imported/Cactus2.png-4372cd338539465a783af6503f970e2f.ctex"]
+source_file="res://assets/environment/SideScrollerMap.png"
+dest_files=["res://.godot/imported/SideScrollerMap.png-8c8aa84ba1b23e46566c53aa5141e360.ctex"]
 
 [params]
 

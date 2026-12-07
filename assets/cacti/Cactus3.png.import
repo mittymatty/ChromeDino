@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bta6aljcli3mb"
-path="res://.godot/imported/ChromeDino.png-de542e95cf078cf89832fac411e7accc.ctex"
+uid="uid://m6t3wrry0r5y"
+path="res://.godot/imported/Cactus3.png-74c6a235eb02f2ce1320bb7fbf95f35d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Graphics/ChromeDino.png"
-dest_files=["res://.godot/imported/ChromeDino.png-de542e95cf078cf89832fac411e7accc.ctex"]
+source_file="res://assets/cacti/Cactus3.png"
+dest_files=["res://.godot/imported/Cactus3.png-74c6a235eb02f2ce1320bb7fbf95f35d.ctex"]
 
 [params]
 

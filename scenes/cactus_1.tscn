@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b785wxv4lbhj2"]
 
-[ext_resource type="Texture2D" uid="uid://c8ueni454vj5l" path="res://Assets/Graphics/Cactus1.png" id="1_tajp3"]
+[ext_resource type="Texture2D" uid="uid://c8ueni454vj5l" path="res://assets/cacti/Cactus1.png" id="1_tajp3"]
 
 [node name="Cactus1" type="Area2D" unique_id=754682661]
 

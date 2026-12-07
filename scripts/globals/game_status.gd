@@ -10,5 +10,5 @@ var score: int = 0
 
 var movement_speed: float = -200.0
 
-var max_obstacle_interval: float = 2.5
+var max_obstacle_interval: float = 2.0
 var min_obstacle_interval: float = 0.75

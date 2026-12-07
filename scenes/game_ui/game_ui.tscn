@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://chb4563mn2h1v"]
 
+[ext_resource type="Script" uid="uid://52v8rmlcadt5" path="res://scenes/game_ui/game_ui.gd" id="1_1i64n"]
 [ext_resource type="FontFile" uid="uid://doairm0g5mtnq" path="res://assets/fonts/midnight_letters/MidnightLetters-Regular.otf" id="1_sq0em"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3gmm6"]
@@ -14,6 +15,96 @@ font_size = 50
 outline_size = 15
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="Animation" id="Animation_sq0em"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/JumpToStart:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/GameOver:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/GameOver:offset_transform_rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_1i64n"]
+resource_name = "hide_jump_to_start"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/JumpToStart:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_najyh"]
+resource_name = "show_game_over"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/GameOver:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/GameOver:offset_transform_rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04204225, 0.076497935, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.034906585, -0.05235987755982989, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_najyh"]
+_data = {
+&"RESET": SubResource("Animation_sq0em"),
+&"hide_jump_to_start": SubResource("Animation_1i64n"),
+&"show_game_over": SubResource("Animation_najyh")
+}
+
 [node name="GameUI" type="Control" unique_id=2047544328]
 layout_mode = 3
 anchors_preset = 15
@@ -23,6 +114,7 @@ offset_left = -2.0
 offset_right = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_1i64n")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=538483378]
 layout_mode = 1
@@ -45,9 +137,20 @@ label_settings = SubResource("LabelSettings_3gmm6")
 horizontal_alignment = 2
 
 [node name="GameOver" type="Label" parent="MarginContainer" unique_id=2043042620]
-visible = false
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+offset_transform_enabled = true
 text = "GAME OVER"
 label_settings = SubResource("LabelSettings_sq0em")
 horizontal_alignment = 2
+
+[node name="JumpToStart" type="Label" parent="MarginContainer" unique_id=1976258152]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "JUMP TO START"
+label_settings = SubResource("LabelSettings_sq0em")
+horizontal_alignment = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=698710786]
+libraries/ = SubResource("AnimationLibrary_najyh")

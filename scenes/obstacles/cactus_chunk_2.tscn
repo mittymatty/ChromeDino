@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cb0ek86llb8d0"]
+
+[ext_resource type="PackedScene" uid="uid://bokawuun2xrnf" path="res://scenes/obstacles/obstacle_base.tscn" id="1_f7yj3"]
+[ext_resource type="Texture2D" uid="uid://b2u5o6f41472l" path="res://assets/cacti/Cactus2.png" id="2_3gr4u"]
+[ext_resource type="Texture2D" uid="uid://c8ueni454vj5l" path="res://assets/cacti/Cactus1.png" id="3_bwfqg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ih6vd"]
+size = Vector2(52, 29)
+
+[node name="ObstacleBase" unique_id=967141229 instance=ExtResource("1_f7yj3")]
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="0" unique_id=1695499200]
+scale = Vector2(2, 1)
+
+[node name="Sprite2D" parent="." index="1" unique_id=697804944]
+position = Vector2(-14, -16)
+texture = ExtResource("2_3gr4u")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." index="2" unique_id=799422095]
+position = Vector2(16, -16)
+texture = ExtResource("3_bwfqg")
+flip_h = true
+
+[node name="Hitbox" parent="." index="3" unique_id=1371726405]
+position = Vector2(4, -15)
+shape = SubResource("RectangleShape2D_ih6vd")

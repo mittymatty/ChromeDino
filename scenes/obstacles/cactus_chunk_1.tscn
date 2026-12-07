@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dtasb2yt7awb4"]
+
+[ext_resource type="PackedScene" uid="uid://bokawuun2xrnf" path="res://scenes/obstacles/obstacle_base.tscn" id="1_0du5p"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0du5p"]
+load_path = "res://.godot/imported/Cactus1.png-f473744474f3abdc8eb37edfb0fea319.ctex"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jv7mv"]
+radius = 12.0
+
+[node name="CactusChunk1" unique_id=967141229 instance=ExtResource("1_0du5p")]
+
+[node name="Sprite2D" parent="." index="1" unique_id=697804944]
+position = Vector2(0, -16)
+texture = SubResource("CompressedTexture2D_0du5p")
+
+[node name="Hitbox" parent="." index="2" unique_id=1371726405]
+position = Vector2(0, -14)
+shape = SubResource("CapsuleShape2D_jv7mv")

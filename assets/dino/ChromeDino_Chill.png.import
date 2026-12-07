@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdlyiacctx2n4"
-path="res://.godot/imported/ChromeDino_Angry.png-b830d9c8800548293eb4c73fddf2572a.ctex"
+uid="uid://c4p8kfply0onc"
+path="res://.godot/imported/ChromeDino_Chill.png-f7dc26aa718c7d6bb5f522f1ea2c482f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Graphics/ChromeDino_Angry.png"
-dest_files=["res://.godot/imported/ChromeDino_Angry.png-b830d9c8800548293eb4c73fddf2572a.ctex"]
+source_file="res://assets/dino/ChromeDino_Chill.png"
+dest_files=["res://.godot/imported/ChromeDino_Chill.png-f7dc26aa718c7d6bb5f522f1ea2c482f.ctex"]
 
 [params]
 

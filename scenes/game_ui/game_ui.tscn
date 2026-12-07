@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://chb4563mn2h1v"]
+
+[ext_resource type="FontFile" uid="uid://doairm0g5mtnq" path="res://assets/fonts/midnight_letters/MidnightLetters-Regular.otf" id="1_sq0em"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3gmm6"]
+font = ExtResource("1_sq0em")
+font_size = 20
+
+[node name="GameUI" type="Control" unique_id=2047544328]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=538483378]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1476362786]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "SCORE: 00000"
+label_settings = SubResource("LabelSettings_3gmm6")
+horizontal_alignment = 2

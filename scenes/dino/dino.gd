@@ -2,12 +2,12 @@ extends CharacterBody2D
 
 @export var animated_sprite_2d: AnimatedSprite2D
 
-const JUMP_VELOCITY = -370.0
+const JUMP_VELOCITY = -350.0
 
 func animate () -> void:
-	var decided_anim: String = "run"
+	var decided_anim: String = "chill_run"
 	if !is_on_floor():
-		decided_anim = "still"
+		decided_anim = "chill_still"
 	
 	if animated_sprite_2d.animation != decided_anim:
 		animated_sprite_2d.play(decided_anim)

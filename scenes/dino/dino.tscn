@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b1gy5ww85jtx3"]
 
 [ext_resource type="Script" uid="uid://btrj5qyywicpj" path="res://scenes/dino/dino.gd" id="1_aeq71"]
-[ext_resource type="Texture2D" uid="uid://bta6aljcli3mb" path="res://Assets/ChromeDino.png" id="1_imme7"]
-[ext_resource type="Texture2D" uid="uid://bdlyiacctx2n4" path="res://Assets/Graphics/ChromeDino_Angry.png" id="2_3gmm6"]
-[ext_resource type="Texture2D" uid="uid://c4p8kfply0onc" path="res://Assets/Graphics/ChromeDino_Chill.png" id="3_cxexd"]
-[ext_resource type="Texture2D" uid="uid://c0g0rgufle6qn" path="res://Assets/Graphics/ChromeDino_Death.png" id="5_tsobs"]
+[ext_resource type="Texture2D" uid="uid://bta6aljcli3mb" path="res://assets/dino/ChromeDino.png" id="1_imme7"]
+[ext_resource type="Texture2D" uid="uid://bdlyiacctx2n4" path="res://assets/dino/ChromeDino_Angry.png" id="2_3gmm6"]
+[ext_resource type="Texture2D" uid="uid://c4p8kfply0onc" path="res://assets/dino/ChromeDino_Chill.png" id="3_cxexd"]
+[ext_resource type="Texture2D" uid="uid://c0g0rgufle6qn" path="res://assets/dino/ChromeDino_Death.png" id="5_tsobs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vovdh"]
 atlas = ExtResource("2_3gmm6")
@@ -346,7 +346,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mubs4"]
-height = 26.0
+height = 28.0
 
 [node name="dino" type="CharacterBody2D" unique_id=298473168 node_paths=PackedStringArray("animated_sprite_2d")]
 script = ExtResource("1_aeq71")
@@ -355,11 +355,10 @@ animated_sprite_2d = NodePath("AnimatedSprite2D")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1932114041]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ehfsv")
-animation = &"angry_crouch"
+animation = &"chill_still"
 autoplay = "chill_run"
-frame_progress = 0.6311003
 speed_scale = 5.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=960539271]
-position = Vector2(0, 3)
+position = Vector2(1, 2)
 shape = SubResource("CapsuleShape2D_mubs4")

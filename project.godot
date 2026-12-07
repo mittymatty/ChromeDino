@@ -13,7 +13,7 @@ config_version=5
 config/name="ChromeDino"
 run/main_scene="uid://dyet1maiyvgvo"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://c0g0rgufle6qn"
 
 [autoload]
 
@@ -33,6 +33,10 @@ folder_colors={
 "res://scenes/": "pink",
 "res://scripts/": "gray"
 }
+
+[global_group]
+
+obstacles=""
 
 [input]
 

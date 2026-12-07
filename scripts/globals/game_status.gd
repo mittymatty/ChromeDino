@@ -4,7 +4,7 @@ enum GAMEPLAY_STATE {CLASSIC, COMBAT}
 enum DINO_STATE {IDLE,ALIVE,DEAD}
 
 var current_gameplay_state: GAMEPLAY_STATE = GAMEPLAY_STATE.CLASSIC
-var current_dino_state: DINO_STATE = DINO_STATE.ALIVE
+var current_dino_state: DINO_STATE = DINO_STATE.IDLE
 
 var score: int = 0
 

@@ -19,7 +19,6 @@ basic_chunks = Array[PackedScene]([ExtResource("2_lfrn8"), ExtResource("3_5i0tg"
 
 [node name="SpawnObstacleTimeout" type="Timer" parent="." unique_id=1821670791]
 wait_time = 3.0
-autostart = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1993158760]
 position = Vector2(-86, 28)
@@ -28,10 +27,9 @@ zoom = Vector2(3, 3)
 [node name="Ground" type="Parallax2D" parent="." unique_id=1122036256]
 scroll_offset = Vector2(-2, -11)
 repeat_size = Vector2(1400, 0)
-autoscroll = Vector2(-160, 0)
 
 [node name="SideScrollerMap" type="Sprite2D" parent="Ground" unique_id=455623564]
-position = Vector2(387, 86)
+position = Vector2(300, 85)
 texture = ExtResource("2_kelw5")
 
 [node name="MapCollision" type="StaticBody2D" parent="." unique_id=615308492]

@@ -5,33 +5,28 @@
 [ext_resource type="PackedScene" uid="uid://dtasb2yt7awb4" path="res://scenes/obstacles/cactus_chunk_1.tscn" id="2_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://cb0ek86llb8d0" path="res://scenes/obstacles/cactus_chunk_2.tscn" id="3_5i0tg"]
 [ext_resource type="PackedScene" uid="uid://b1gy5ww85jtx3" path="res://scenes/dino/dino.tscn" id="3_lfrn8"]
+[ext_resource type="PackedScene" uid="uid://bfup2owq3vctd" path="res://scenes/obstacles/cactus_chunk_3.tscn" id="4_bdhmt"]
 [ext_resource type="PackedScene" uid="uid://chb4563mn2h1v" path="res://scenes/game_ui/game_ui.tscn" id="5_lfrn8"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mubs4"]
 
 [node name="Game" type="Node2D" unique_id=7857185]
 script = ExtResource("1_0sr1o")
-basic_chunks = Array[PackedScene]([ExtResource("2_lfrn8"), ExtResource("3_5i0tg")])
+basic_chunks = Array[PackedScene]([ExtResource("2_lfrn8"), ExtResource("3_5i0tg"), ExtResource("4_bdhmt")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=257511394]
 
 [node name="GameUI" parent="CanvasLayer" unique_id=2047544328 instance=ExtResource("5_lfrn8")]
 
 [node name="SpawnObstacleTimeout" type="Timer" parent="." unique_id=1821670791]
-wait_time = 3.0
-autostart = true
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1993158760]
-position = Vector2(-86, 28)
-zoom = Vector2(3, 3)
+wait_time = 2.0
 
 [node name="Ground" type="Parallax2D" parent="." unique_id=1122036256]
 scroll_offset = Vector2(-2, -11)
 repeat_size = Vector2(1400, 0)
-autoscroll = Vector2(-160, 0)
 
 [node name="SideScrollerMap" type="Sprite2D" parent="Ground" unique_id=455623564]
-position = Vector2(387, 86)
+position = Vector2(300, 85)
 texture = ExtResource("2_kelw5")
 
 [node name="MapCollision" type="StaticBody2D" parent="." unique_id=615308492]
@@ -41,12 +36,16 @@ position = Vector2(0, 76)
 position = Vector2(1, 5)
 shape = SubResource("WorldBoundaryShape2D_mubs4")
 
+[node name="ObstaclesContainer" type="Node2D" parent="." unique_id=1623636748]
+
 [node name="Dino" parent="." unique_id=298473168 instance=ExtResource("3_lfrn8")]
 position = Vector2(-169, 62)
 
 [node name="ObstacleSpawnPoint" type="Marker2D" parent="." unique_id=302001396]
 position = Vector2(215, 78)
 
-[node name="ObstaclesContainer" type="Node2D" parent="." unique_id=1623636748]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1993158760]
+position = Vector2(-86, 28)
+zoom = Vector2(3, 3)
 
 [connection signal="timeout" from="SpawnObstacleTimeout" to="." method="_on_spawn_obstacle_timeout"]

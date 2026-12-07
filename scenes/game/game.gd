@@ -7,10 +7,23 @@ extends Node2D
 @onready var obstacles_container: Node2D = $ObstaclesContainer
 @onready var spawn_obstacle_timeout: Timer = $SpawnObstacleTimeout
 
+func _ready() -> void:
+	SignalBus.start_game.connect(start_game)
+	SignalBus.hit_hazard.connect(dino_hurt)
+
+func start_game () -> void:
+	GameStatus.current_dino_state = GameStatus.DINO_STATE.ALIVE
+	spawn_obstacle_timeout.start()
+
+func dino_hurt () -> void:
+	GameStatus.current_dino_state = GameStatus.DINO_STATE.DEAD
 
 func _process(_delta: float) -> void:
-	ground.autoscroll.x = GameStatus.movement_speed
-	shift_obstacles()
+	if GameStatus.current_dino_state == GameStatus.DINO_STATE.ALIVE:
+		ground.autoscroll.x = GameStatus.movement_speed
+		shift_obstacles()
+	else:
+		ground.autoscroll.x = 0.0
 
 func shift_obstacles() -> void:
 	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):

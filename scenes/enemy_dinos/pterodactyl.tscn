@@ -169,8 +169,7 @@ animations = [{
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=567355601]
 sprite_frames = SubResource("SpriteFrames_xe3cx")
 animation = &"flapping"
-frame = 13
-frame_progress = 0.8480432
+frame_progress = 0.5339616
 speed_scale = 5.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=379915188]

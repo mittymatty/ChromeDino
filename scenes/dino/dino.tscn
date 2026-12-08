@@ -348,14 +348,13 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mubs4"]
 height = 28.0
 
-[node name="dino" type="CharacterBody2D" unique_id=298473168 node_paths=PackedStringArray("animated_sprite_2d")]
+[node name="dino" type="CharacterBody2D" unique_id=298473168]
 script = ExtResource("1_aeq71")
-animated_sprite_2d = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1932114041]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ehfsv")
-animation = &"death"
+animation = &"angry_still"
 autoplay = "chill_still"
 speed_scale = 5.0
 
@@ -363,11 +362,23 @@ speed_scale = 5.0
 position = Vector2(1, 2)
 shape = SubResource("CapsuleShape2D_mubs4")
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=169174840]
+[node name="StandingHurtbox" type="Area2D" parent="." unique_id=169174840]
 collision_layer = 0
 collision_mask = 2
+monitorable = false
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox" unique_id=242465713]
-polygon = PackedVector2Array(14, -11, 14, -4, 2, 15, -5, 12, -12, -1, 1, -11)
+[node name="Standing" type="CollisionPolygon2D" parent="StandingHurtbox" unique_id=242465713]
+polygon = PackedVector2Array(14, -11, 14, -4, 3, 16, -5, 16, -12, -1, 1, -11)
 
-[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[node name="CrouchingHurtbox" type="Area2D" parent="." unique_id=871641183]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Crouching" type="CollisionPolygon2D" parent="CrouchingHurtbox" unique_id=108320767]
+modulate = Color(1, 1, 0.015686275, 1)
+polygon = PackedVector2Array(15, 8, -3, 14, -7, 14, -14, 5, -14, 1, 15, 1)
+
+[connection signal="area_entered" from="StandingHurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_entered" from="CrouchingHurtbox" to="." method="_on_hurtbox_area_entered"]

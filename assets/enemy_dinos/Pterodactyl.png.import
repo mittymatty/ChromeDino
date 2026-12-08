@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnvi424ip4fii"
-path="res://.godot/imported/CactiLauncher.png-128605946b35adf92a9d37e41bf678eb.ctex"
+uid="uid://dbddwm3yybmto"
+path="res://.godot/imported/Pterodactyl.png-9e162054c47776182448cb42efbbdb9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Graphics/CactiLauncher.png"
-dest_files=["res://.godot/imported/CactiLauncher.png-128605946b35adf92a9d37e41bf678eb.ctex"]
+source_file="res://assets/enemy_dinos/Pterodactyl.png"
+dest_files=["res://.godot/imported/Pterodactyl.png-9e162054c47776182448cb42efbbdb9b.ctex"]
 
 [params]
 

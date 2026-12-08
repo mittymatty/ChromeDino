@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ct03iimg83bd1"]
 
-[ext_resource type="Texture2D" uid="uid://bnvi424ip4fii" path="res://Assets/Graphics/CactiLauncher.png" id="1_neo6r"]
+[ext_resource type="Texture2D" uid="uid://bnvi424ip4fii" path="res://assets/CactiLauncher.png" id="1_neo6r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xe3cx"]
 size = Vector2(28, 11)

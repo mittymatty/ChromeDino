@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://gyvgpwff2bf7"]
+
+[ext_resource type="PackedScene" uid="uid://bokawuun2xrnf" path="res://scenes/obstacles/obstacle_base.tscn" id="1_mx2lb"]
+[ext_resource type="Texture2D" uid="uid://c8ueni454vj5l" path="res://assets/cacti/Cactus1.png" id="2_hhi1e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gr2mq"]
+size = Vector2(34, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmque"]
+size = Vector2(11, 44)
+
+[node name="CactusChunk5" unique_id=967141229 instance=ExtResource("1_mx2lb")]
+
+[node name="Sprite2D" parent="." index="1" unique_id=697804944]
+position = Vector2(0, -24)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_hhi1e")
+
+[node name="Hitbox" parent="." index="2" unique_id=1371726405]
+position = Vector2(0, -13.5)
+shape = SubResource("RectangleShape2D_gr2mq")
+
+[node name="Hitbox2" type="CollisionShape2D" parent="." index="3" unique_id=1466466096]
+position = Vector2(-1.5, -22)
+shape = SubResource("RectangleShape2D_jmque")

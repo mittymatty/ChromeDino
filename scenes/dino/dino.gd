@@ -21,7 +21,8 @@ func animate () -> void:
 		animated_sprite_2d.play(decided_anim)
 
 func jump () -> void:
-	velocity.y = JUMP_VELOCITY
+	if GameStatus.current_dino_state != GameStatus.DINO_STATE.DEAD:
+		velocity.y = JUMP_VELOCITY
 	jumped.emit()
 
 func handle_gravity (delta: float) -> void:

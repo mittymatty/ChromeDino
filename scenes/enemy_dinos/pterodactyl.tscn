@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqst7e8im0mcw"]
 
-[ext_resource type="Texture2D" uid="uid://dbddwm3yybmto" path="res://Assets/enemy_dinos/Pterodactyl.png" id="1_3ibay"]
+[ext_resource type="Texture2D" uid="uid://dbddwm3yybmto" path="res://assets/enemy_dinos/Pterodactyl.png" id="1_3ibay"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0dixg"]
 atlas = ExtResource("1_3ibay")

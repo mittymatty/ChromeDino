@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://52v8rmlcadt5" path="res://scenes/game_ui/game_ui.gd" id="1_1i64n"]
 [ext_resource type="FontFile" uid="uid://doairm0g5mtnq" path="res://assets/fonts/midnight_letters/MidnightLetters-Regular.otf" id="1_sq0em"]
+[ext_resource type="FontFile" uid="uid://epcnpmqxbbmw" path="res://assets/fonts/pixel_mono/Pixel12x10Mono-v1.1.0.ttf" id="2_najyh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3gmm6"]
-font = ExtResource("1_sq0em")
+font = ExtResource("2_najyh")
 font_size = 20
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
@@ -12,6 +13,12 @@ outline_color = Color(0, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_sq0em"]
 font = ExtResource("1_sq0em")
 font_size = 50
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1i64n"]
+font = ExtResource("1_sq0em")
+font_size = 25
 outline_size = 15
 outline_color = Color(0, 0, 0, 1)
 
@@ -134,7 +141,6 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "SCORE: 00000"
 label_settings = SubResource("LabelSettings_3gmm6")
-horizontal_alignment = 2
 
 [node name="GameOver" type="Label" parent="MarginContainer" unique_id=2043042620]
 modulate = Color(1, 1, 1, 0)
@@ -143,14 +149,30 @@ size_flags_horizontal = 4
 offset_transform_enabled = true
 text = "GAME OVER"
 label_settings = SubResource("LabelSettings_sq0em")
-horizontal_alignment = 2
+horizontal_alignment = 1
+
+[node name="JumpToStart" type="Label" parent="MarginContainer/GameOver" unique_id=467752555]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.5
+offset_top = 61.0
+offset_right = 220.5
+offset_bottom = 119.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+text = "JUMP TO RETRY"
+label_settings = SubResource("LabelSettings_1i64n")
+horizontal_alignment = 1
 
 [node name="JumpToStart" type="Label" parent="MarginContainer" unique_id=1976258152]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "JUMP TO START"
 label_settings = SubResource("LabelSettings_sq0em")
-horizontal_alignment = 2
+horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=698710786]
 libraries/ = SubResource("AnimationLibrary_najyh")

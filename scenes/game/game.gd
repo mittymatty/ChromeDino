@@ -7,9 +7,18 @@ extends Node2D
 @onready var obstacles_container: Node2D = $ObstaclesContainer
 @onready var spawn_obstacle_timeout: Timer = $SpawnObstacleTimeout
 
+@onready var dino: Dino = $Dino
+@onready var dino_spawn: Marker2D = $DinoSpawn
+
 func _ready() -> void:
 	SignalBus.start_game.connect(start_game)
 	SignalBus.hit_hazard.connect(dino_hurt)
+	prepare_game()
+
+func prepare_game () -> void:
+	clear_obstacles()
+	spawn_obstacle_timeout.wait_time = GameStatus.initial_obstacle_delay
+	dino.position = dino_spawn.position
 
 func start_game () -> void:
 	GameStatus.current_dino_state = GameStatus.DINO_STATE.ALIVE
@@ -18,16 +27,21 @@ func start_game () -> void:
 func dino_hurt () -> void:
 	GameStatus.current_dino_state = GameStatus.DINO_STATE.DEAD
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if GameStatus.current_dino_state == GameStatus.DINO_STATE.ALIVE:
 		ground.autoscroll.x = GameStatus.movement_speed
 		shift_obstacles()
+		GameStatus.score += int(delta * 60)
 	else:
 		ground.autoscroll.x = 0.0
 
 func shift_obstacles() -> void:
 	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):
 		obstacle.global_position.x += GameStatus.movement_speed * .0165
+
+func clear_obstacles() -> void:
+	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):
+		obstacle.queue_free()
 
 func _on_spawn_obstacle_timeout() -> void:
 	spawn_obstacle_timeout.wait_time = randf_range(GameStatus.min_obstacle_interval,GameStatus.max_obstacle_interval)

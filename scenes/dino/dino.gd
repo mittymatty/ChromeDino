@@ -21,8 +21,11 @@ func animate () -> void:
 		animated_sprite_2d.play(decided_anim)
 
 func jump () -> void:
-	if GameStatus.current_dino_state != GameStatus.DINO_STATE.DEAD:
+	var dead: bool = GameStatus.current_dino_state == GameStatus.DINO_STATE.DEAD
+	if !dead and is_on_floor(): #Idle or alive
 		velocity.y = JUMP_VELOCITY
+	elif dead: # Is dead
+		SignalBus.start_game.emit()
 	jumped.emit()
 
 func handle_gravity (delta: float) -> void:
@@ -40,7 +43,7 @@ func _physics_process(delta: float) -> void:
 	handle_gravity(delta)
 	
 	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
+	if Input.is_action_just_pressed("Jump"):
 		jump()
 	
 	animate()

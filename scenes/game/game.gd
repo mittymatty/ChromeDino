@@ -17,11 +17,13 @@ func _ready() -> void:
 
 func prepare_game () -> void:
 	clear_obstacles()
+	GameStatus.score = 0
 	spawn_obstacle_timeout.wait_time = GameStatus.initial_obstacle_delay
 	dino.position = dino_spawn.position
 
 func start_game () -> void:
-	GameStatus.current_dino_state = GameStatus.DINO_STATE.ALIVE
+	prepare_game()
+	GameStatus.current_dino_state = GameStatus.DINO_STATE.ALIVE	
 	spawn_obstacle_timeout.start()
 
 func dino_hurt () -> void:

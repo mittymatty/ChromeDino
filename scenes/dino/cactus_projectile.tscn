@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cfuuc3ebaline"]
+
+[ext_resource type="Texture2D" uid="uid://bchwl35ygcuuo" path="res://Assets/Graphics/Cactus_Projectile.png" id="1_0i6kj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xe3cx"]
+radius = 16.03122
+
+[sub_resource type="Curve" id="Curve_xe3cx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_3yhgm"]
+offsets = PackedFloat32Array(0.0862069, 0.2044335, 0.9926108)
+colors = PackedColorArray(1, 1, 1, 1, 0.8392157, 1, 0, 1, 1, 0, 0.1764706, 1)
+
+[node name="cactus_projectile" type="Area2D" unique_id=1028605112]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=323919775]
+texture = ExtResource("1_0i6kj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=583037722]
+shape = SubResource("CircleShape2D_xe3cx")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1233991397]
+amount = 100
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 50.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_xe3cx")
+color_ramp = SubResource("Gradient_3yhgm")

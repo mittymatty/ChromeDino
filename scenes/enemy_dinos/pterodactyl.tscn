@@ -1,94 +1,95 @@
 [gd_scene format=3 uid="uid://cqst7e8im0mcw"]
 
-[ext_resource type="Script" uid="uid://brn1hvdjr3ecv" path="res://scenes/enemy_dinos/pterodactyl.gd" id="1_0dixg"]
-[ext_resource type="Texture2D" uid="uid://dbddwm3yybmto" path="res://assets/enemy_dinos/Pterodactyl.png" id="1_3ibay"]
+[ext_resource type="PackedScene" uid="uid://c4kicblhkao5d" path="res://scenes/enemy_dinos/enemy_dino_base.tscn" id="1_3ibay"]
+[ext_resource type="Texture2D" uid="uid://dbddwm3yybmto" path="res://assets/enemy_dinos/Pterodactyl.png" id="2_0dixg"]
+[ext_resource type="Script" uid="uid://d55i1ojhbwt8" path="res://scenes/enemy_dinos/enemy_dino_base.gd" id="2_sdamn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0dixg"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sdamn"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xy4wd"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_24nqy"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vnodn"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wh2ul"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8dike"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a5mdq"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(224, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sp26i"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(256, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tsvuu"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(288, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_egpnc"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(320, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vgoky"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(352, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y1l4g"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(384, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1vbmf"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(416, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_53vmt"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(480, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_omcso"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(448, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a1g0x"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(512, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wm5d7"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(544, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_24bsm"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(576, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tm2sp"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(608, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4kscs"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(640, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ny4b6"]
-atlas = ExtResource("1_3ibay")
+atlas = ExtResource("2_0dixg")
 region = Rect2(672, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xe3cx"]
@@ -165,22 +166,16 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="pterodactyl" type="Area2D" unique_id=1010014848]
-collision_layer = 2
-collision_mask = 0
-script = ExtResource("1_0dixg")
+[node name="Pterodactyl" unique_id=1226148067 instance=ExtResource("1_3ibay")]
+script = ExtResource("2_sdamn")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=567355601]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" parent_id_path=PackedInt32Array(932999418) index="0" unique_id=1560172392]
 sprite_frames = SubResource("SpriteFrames_xe3cx")
 animation = &"flapping"
 autoplay = "flapping"
-frame_progress = 0.94805425
+frame_progress = 0.45345506
 speed_scale = 5.0
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=379915188]
-visible = false
-polygon = PackedVector2Array(-15, 0, -5, -11, -4, -11, -3, -9, -3, -2, -2, -2, -2, -1, 10, -1, 12, 1, 15, 1, 15, 2, 12, 2, 10, 4, 10, 6, 7, 6, 5, 4, 2, 4, 2, 5, 0, 6, -1, 6, -2, 5, -5, 4, -6, 3, -6, 2, -14, 2, -15, 1)
-disabled = true
-
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="." unique_id=1670641335]
-polygon = PackedVector2Array(-15, 1, -5, -11, 11, 1, -5, 4)
+[node name="CollisionPolygon2D" parent="." index="1" unique_id=1511494708]
+polygon = PackedVector2Array(-14, 1, -5, -11, 10, 1, -4, 4)
+disabled = false

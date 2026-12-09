@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://bdlyiacctx2n4" path="res://assets/dino/ChromeDino_Angry.png" id="2_3gmm6"]
 [ext_resource type="Texture2D" uid="uid://c4p8kfply0onc" path="res://assets/dino/ChromeDino_Chill.png" id="3_cxexd"]
 [ext_resource type="Texture2D" uid="uid://c0g0rgufle6qn" path="res://assets/dino/ChromeDino_Death.png" id="5_tsobs"]
+[ext_resource type="PackedScene" uid="uid://lolo2330r025" path="res://scenes/components/gun_component.tscn" id="6_vovdh"]
+[ext_resource type="PackedScene" uid="uid://bygp5kr8e0c4w" path="res://scenes/projectiles/bullet.tscn" id="7_igvtv"]
+[ext_resource type="Texture2D" uid="uid://bnvi424ip4fii" path="res://assets/CactiLauncher.png" id="8_23ti4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vovdh"]
 atlas = ExtResource("2_3gmm6")
@@ -380,6 +383,29 @@ monitorable = false
 [node name="Crouching" type="CollisionPolygon2D" parent="CrouchingHurtbox" unique_id=108320767]
 modulate = Color(1, 1, 0.015686275, 1)
 polygon = PackedVector2Array(15, 8, -3, 14, -7, 14, -14, 5, -14, 1, 15, 1)
+
+[node name="GunComponent" parent="." unique_id=909106594 node_paths=PackedStringArray("gun_visuals", "muzzle", "cooldown_timer", "reload_timer") instance=ExtResource("6_vovdh")]
+bullet = ExtResource("7_igvtv")
+gun_visuals = NodePath("../Launcher")
+muzzle = NodePath("../Launcher/Muzzle")
+cooldown_timer = NodePath("../LauncherCooldown")
+reload_timer = NodePath("../ReloadCooldown")
+max_ammo = 5
+
+[node name="Launcher" type="Sprite2D" parent="." unique_id=112798986]
+position = Vector2(7, 5)
+texture = ExtResource("8_23ti4")
+
+[node name="Muzzle" type="Marker2D" parent="Launcher" unique_id=2131171742]
+position = Vector2(13, 0)
+
+[node name="LauncherCooldown" type="Timer" parent="." unique_id=2059621655]
+wait_time = 0.25
+one_shot = true
+
+[node name="ReloadCooldown" type="Timer" parent="." unique_id=1488061032]
+wait_time = 0.25
+one_shot = true
 
 [connection signal="area_entered" from="StandingHurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="area_entered" from="CrouchingHurtbox" to="." method="_on_hurtbox_area_entered"]

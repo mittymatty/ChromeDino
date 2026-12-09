@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://chb4563mn2h1v" path="res://scenes/game_ui/game_ui.tscn" id="5_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://gyvgpwff2bf7" path="res://scenes/obstacles/cactus_chunk_5.tscn" id="6_2a8rs"]
 [ext_resource type="PackedScene" uid="uid://ld0ck77c5h1b" path="res://scenes/obstacles/ptero_chunk_1.tscn" id="7_4j704"]
+[ext_resource type="Texture2D" uid="uid://bv04n2qrcf55l" path="res://assets/environment/white.png" id="9_kp23o"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mubs4"]
 
@@ -23,6 +24,12 @@ basic_chunks = Array[PackedScene]([ExtResource("2_lfrn8"), ExtResource("3_5i0tg"
 
 [node name="SpawnObstacleTimeout" type="Timer" parent="." unique_id=1821670791]
 wait_time = 2.0
+
+[node name="Dirt" type="Sprite2D" parent="." unique_id=114840519]
+modulate = Color(0.36862746, 0.35686275, 0.14901961, 1)
+position = Vector2(0, 120.5)
+scale = Vector2(50, 5)
+texture = ExtResource("9_kp23o")
 
 [node name="Ground" type="Parallax2D" parent="." unique_id=1122036256]
 scroll_offset = Vector2(-2, -11)

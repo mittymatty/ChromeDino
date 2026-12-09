@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://1kkaf62iqvbe"]
+
+[ext_resource type="Script" uid="uid://bfdfqlalcm3xk" path="res://scenes/projectiles/explosion.gd" id="1_5l78t"]
+[ext_resource type="Texture2D" uid="uid://bchwl35ygcuuo" path="res://assets/Cactus_Projectile.png" id="1_mw36y"]
+
+[sub_resource type="Curve" id="Curve_5l78t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_lbule"]
+offsets = PackedFloat32Array(0.0862069, 0.2044335, 0.9926108)
+colors = PackedColorArray(1, 1, 1, 1, 0.8392157, 1, 0, 1, 1, 0, 0.1764706, 1)
+
+[sub_resource type="Animation" id="Animation_5l78t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-5.2359877]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:shape:radius")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.01]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CPUParticles2D:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_lbule"]
+resource_name = "explode"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.2801524, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1), Vector2(1, 1), Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-2.6179938779914944, 2.6179938779914944, 5.235987755982989]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:shape:radius")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.24950057, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.01, 15.0, 0.01]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CPUParticles2D:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tvjf5"]
+_data = {
+&"RESET": SubResource("Animation_5l78t"),
+&"explode": SubResource("Animation_lbule")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mubs4"]
+radius = 0.01
+
+[node name="Explosion" type="Area2D" unique_id=521232258]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_5l78t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1334610743]
+rotation = -5.2359877
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("1_mw36y")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=364637074]
+emitting = false
+amount = 70
+lifetime = 0.7
+one_shot = true
+speed_scale = 1.5
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 50.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_5l78t")
+color_ramp = SubResource("Gradient_lbule")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2059377289]
+libraries/ = SubResource("AnimationLibrary_tvjf5")
+autoplay = &"explode"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=351322273]
+shape = SubResource("CircleShape2D_mubs4")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

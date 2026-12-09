@@ -3,6 +3,7 @@ class_name Dino extends CharacterBody2D
 @onready var standing_hurtbox: Area2D = $StandingHurtbox
 @onready var crouching_hurtbox: Area2D = $CrouchingHurtbox
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var gun_component: GunComponent = $GunComponent
 
 var last_frame_in_air: bool = false
 
@@ -53,6 +54,10 @@ func handle_gravity (delta: float) -> void:
 	elif dead: # Frozen in time
 		velocity = Vector2.ZERO
 
+func handle_gun (delta: float) -> void:
+	var is_attack_held: bool = Input.is_action_pressed("Shoot")
+	gun_component.handle_gun(delta, get_global_mouse_position(),is_attack_held,false)
+
 func _physics_process(delta: float) -> void: # Called basically very frame
 	# Add the gravity.
 	handle_gravity(delta)
@@ -60,6 +65,9 @@ func _physics_process(delta: float) -> void: # Called basically very frame
 	# Handle jump.
 	if Input.is_action_just_pressed("Jump") and !Input.is_action_pressed("Crouch"): #Can't jump while holding crouch!
 		jump()
+	
+	if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.COMBAT:
+		handle_gun(delta)
 	
 	animate()
 	move_and_slide()

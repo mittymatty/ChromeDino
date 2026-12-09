@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://lolo2330r025"]
+
+[ext_resource type="Script" uid="uid://d1lva7jgoyemc" path="res://scenes/components/gun_component.gd" id="1_dro8e"]
+
+[node name="GunComponent" type="Node" unique_id=909106594]
+script = ExtResource("1_dro8e")

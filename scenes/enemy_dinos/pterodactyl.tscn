@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cqst7e8im0mcw"]
 
+[ext_resource type="Script" uid="uid://brn1hvdjr3ecv" path="res://scenes/enemy_dinos/pterodactyl.gd" id="1_0dixg"]
 [ext_resource type="Texture2D" uid="uid://dbddwm3yybmto" path="res://assets/enemy_dinos/Pterodactyl.png" id="1_3ibay"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0dixg"]
@@ -165,12 +166,21 @@ animations = [{
 }]
 
 [node name="pterodactyl" type="Area2D" unique_id=1010014848]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_0dixg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=567355601]
 sprite_frames = SubResource("SpriteFrames_xe3cx")
 animation = &"flapping"
-frame_progress = 0.5339616
+autoplay = "flapping"
+frame_progress = 0.94805425
 speed_scale = 5.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=379915188]
+visible = false
 polygon = PackedVector2Array(-15, 0, -5, -11, -4, -11, -3, -9, -3, -2, -2, -2, -2, -1, 10, -1, 12, 1, 15, 1, 15, 2, 12, 2, 10, 4, 10, 6, 7, 6, 5, 4, 2, 4, 2, 5, 0, 6, -1, 6, -2, 5, -5, 4, -6, 3, -6, 2, -14, 2, -15, 1)
+disabled = true
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="." unique_id=1670641335]
+polygon = PackedVector2Array(-15, 1, -5, -11, 11, 1, -5, 4)

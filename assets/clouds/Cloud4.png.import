@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bchwl35ygcuuo"
-path="res://.godot/imported/Cactus_Projectile.png-e11bf945445ce74cb68c4c1694f50be7.ctex"
+uid="uid://dqsics32jsrn7"
+path="res://.godot/imported/Cloud4.png-e859d31b0f3a8b7b60f0dc65ae11321c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Graphics/Cactus_Projectile.png"
-dest_files=["res://.godot/imported/Cactus_Projectile.png-e11bf945445ce74cb68c4c1694f50be7.ctex"]
+source_file="res://assets/clouds/Cloud4.png"
+dest_files=["res://.godot/imported/Cloud4.png-e859d31b0f3a8b7b60f0dc65ae11321c.ctex"]
 
 [params]
 

@@ -349,12 +349,13 @@ animations = [{
 height = 28.0
 
 [node name="dino" type="CharacterBody2D" unique_id=298473168]
+collision_layer = 0
 script = ExtResource("1_aeq71")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1932114041]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ehfsv")
-animation = &"angry_still"
+animation = &"chill_still"
 autoplay = "chill_still"
 speed_scale = 5.0
 

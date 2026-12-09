@@ -14,7 +14,8 @@ signal landed
 func animate () -> void:
 	var dino_is_chill: bool = GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.CLASSIC
 	var decided_anim: String = "chill_run"  if dino_is_chill else "angry_run" # If nothing else changes it, we'll play this animation by default
-	var is_crouching: bool = Input.is_action_pressed("Crouch") and is_on_floor()
+	var is_dead: bool = GameStatus.current_dino_state == GameStatus.DINO_STATE.DEAD
+	var is_crouching: bool = Input.is_action_pressed("Crouch") and is_on_floor() and !is_dead
 	
 	if !is_on_floor() or GameStatus.current_dino_state == GameStatus.DINO_STATE.IDLE: # Jumping and standing still have same animation
 		decided_anim = "chill_still" if dino_is_chill else "angry_still"
@@ -22,7 +23,7 @@ func animate () -> void:
 	if is_crouching:
 		decided_anim = "chill_crouch" if dino_is_chill else "angry_crouch"
 	
-	if GameStatus.current_dino_state == GameStatus.DINO_STATE.DEAD: # Check last so that other anims can't override it
+	if is_dead: # Check last so that other anims can't override it
 		decided_anim = "death"
 	
 	standing_hurtbox.monitoring = !is_crouching #Only one can be scanning for obstacles at a time this way
@@ -57,7 +58,7 @@ func _physics_process(delta: float) -> void: # Called basically very frame
 	handle_gravity(delta)
 	
 	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and !Input.is_action_pressed("Crouch"):
+	if Input.is_action_just_pressed("Jump") and !Input.is_action_pressed("Crouch"): #Can't jump while holding crouch!
 		jump()
 	
 	animate()
@@ -69,7 +70,6 @@ func _ready() -> void:
 	# Waits to start the map scrolling until after we've jumped and landed.
 	SignalBus.start_game.emit()
 	# The UI also listens for this signal, and uses it to hide the "jump to start" message
-
 
 func _on_hurtbox_area_entered(_area: Area2D) -> void:
 	SignalBus.hit_hazard.emit() # Basically the "death" signal. these hurtboxes can only detect obstacles, not the map

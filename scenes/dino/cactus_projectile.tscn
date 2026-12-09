@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cfuuc3ebaline"]
 
-[ext_resource type="Texture2D" uid="uid://bchwl35ygcuuo" path="res://Assets/Graphics/Cactus_Projectile.png" id="1_0i6kj"]
+[ext_resource type="Texture2D" uid="uid://bchwl35ygcuuo" path="res://assets/Cactus_Projectile.png" id="1_0i6kj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xe3cx"]
 radius = 16.03122

@@ -28,7 +28,7 @@ position = Vector2(-8.5, -13)
 shape = SubResource("RectangleShape2D_najyh")
 
 [node name="Hitbox2" type="CollisionShape2D" parent="." index="4" unique_id=264248957]
-position = Vector2(26.5, -11.5)
+position = Vector2(20, -12)
 shape = SubResource("RectangleShape2D_rqp3f")
 
 [node name="Cactus2" type="Sprite2D" parent="." index="5" unique_id=2039025563]

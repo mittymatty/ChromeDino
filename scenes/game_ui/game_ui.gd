@@ -10,12 +10,12 @@ func _ready() -> void:
 
 func on_game_start () -> void:
 	game_over.hide()
-	animation_player.play("hide_jump_to_start")
+	animation_player.play("hide_jump_to_start") # Animation isn't visible after the first game start because the label is permanently hidden after your first death
 
 func on_game_over () -> void:
 	game_over.show()
 	jump_to_start.hide()
 	animation_player.play("show_game_over")
 
-func _process(_delta: float) -> void:
+func _process(_delta: float) -> void: # Update the score label every frame
 	score.text = "SCORE: " + "%08d" % GameStatus.score

@@ -43,7 +43,6 @@ shape = SubResource("WorldBoundaryShape2D_mubs4")
 
 [node name="Dino" parent="." unique_id=298473168 instance=ExtResource("3_lfrn8")]
 position = Vector2(-101, 23)
-collision_layer = 0
 
 [node name="ObstacleSpawnPoint" type="Marker2D" parent="." unique_id=302001396]
 position = Vector2(215, 78)

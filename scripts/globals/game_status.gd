@@ -13,7 +13,7 @@ var change_phase_score: float = 300.0 #1111.0
 var movement_speed: float = -185.0
 
 var classic_mode_speed: float = -185.0
-var combat_mode_speed: float = -210.0
+var combat_mode_speed: float = -235.0
 
 var max_obstacle_interval: float = 2.0
 var min_obstacle_interval: float = 0.75

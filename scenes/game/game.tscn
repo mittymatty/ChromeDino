@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://c7h0kisitmhd3" path="res://assets/audio/Peaceful Journer.mp3" id="8_5jirj"]
 [ext_resource type="Texture2D" uid="uid://bv04n2qrcf55l" path="res://assets/environment/white.png" id="9_kp23o"]
 [ext_resource type="AudioStream" uid="uid://jnvtk5gygtbm" path="res://assets/audio/Not_So_Peaceful_Journey.mp3" id="9_vaxfo"]
+[ext_resource type="Texture2D" uid="uid://droj0317g8208" path="res://assets/environment/Background.png" id="11_ftsea"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mubs4"]
 
@@ -24,7 +25,6 @@ combat_chunks = Array[PackedScene]([ExtResource("3_5i0tg"), ExtResource("4_bdhmt
 [node name="PeaceMusic" type="AudioStreamPlayer" parent="." unique_id=643838208]
 stream = ExtResource("8_5jirj")
 volume_db = -8.0
-autoplay = true
 bus = &"Music"
 parameters/looping = true
 
@@ -42,6 +42,15 @@ parameters/looping = true
 wait_time = 2.0
 
 [node name="SpawnCloudTimeout" type="Timer" parent="." unique_id=1456140519]
+
+[node name="Mountains" type="Parallax2D" parent="." unique_id=2016048262]
+scroll_offset = Vector2(-2, -11)
+repeat_size = Vector2(200, 0)
+repeat_times = 3
+
+[node name="SideScrollerMap" type="Sprite2D" parent="Mountains" unique_id=392121749]
+position = Vector2(515, 64)
+texture = ExtResource("11_ftsea")
 
 [node name="CloudsContainer" type="Node2D" parent="." unique_id=2112924299]
 

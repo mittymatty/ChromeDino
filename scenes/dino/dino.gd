@@ -61,6 +61,7 @@ func handle_gun (delta: float) -> void:
 	gun_component.handle_gun(delta, get_global_mouse_position(),is_attack_held,false)
 
 func _physics_process(delta: float) -> void: # Called basically very frame
+	
 	# Add the gravity.
 	handle_gravity(delta)
 	
@@ -68,7 +69,7 @@ func _physics_process(delta: float) -> void: # Called basically very frame
 	if Input.is_action_just_pressed("Jump") and !Input.is_action_pressed("Crouch"): #Can't jump while holding crouch!
 		jump()
 	
-	if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.COMBAT:
+	if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.COMBAT and GameStatus.current_dino_state != GameStatus.DINO_STATE.DEAD:
 		handle_gun(delta)
 	
 	animate()
@@ -86,7 +87,8 @@ func _on_hurtbox_area_entered(_area: Area2D) -> void:
 
 
 func _on_collection_box_area_entered(area: Area2D) -> void:
-	area.queue_free()
-	launcher.visible = true
-	GameStatus.current_gameplay_state = GameStatus.GAMEPLAY_STATE.COMBAT
-	SignalBus.gamemode_changed.emit()
+	if area.name == "CactiLauncher":
+		area.queue_free()
+		launcher.visible = true
+		GameStatus.current_gameplay_state = GameStatus.GAMEPLAY_STATE.COMBAT
+		SignalBus.gamemode_changed.emit()

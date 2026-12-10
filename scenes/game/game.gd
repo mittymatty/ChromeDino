@@ -4,6 +4,7 @@ extends Node2D
 @export var combat_chunks: Array[PackedScene]
 
 @onready var ground: Parallax2D = $Ground
+@onready var mountains: Parallax2D = $Mountains
 @onready var obstacle_spawn_point: Marker2D = $ObstacleSpawnPoint
 @onready var obstacles_container: Node2D = $ObstaclesContainer
 
@@ -15,6 +16,10 @@ extends Node2D
 
 @onready var dino: Dino = $Dino
 @onready var dino_spawn: Marker2D = $DinoSpawn
+
+@onready var peace_music: AudioStreamPlayer = $PeaceMusic
+@onready var combat_music: AudioStreamPlayer = $CombatMusic
+
 
 const CLOUD = preload("uid://jkdlgp08b8mr")
 const CACTI_LAUNCHER = preload("uid://b3ia6qsbdebxh")
@@ -40,6 +45,14 @@ func prepare_game () -> void:
 func start_game () -> void:
 	prepare_game()
 	GameStatus.current_dino_state = GameStatus.DINO_STATE.ALIVE
+	
+	if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.CLASSIC:
+		peace_music.play()
+		GameStatus.movement_speed = GameStatus.classic_mode_speed
+	else:
+		combat_music.play()
+		GameStatus.movement_speed = GameStatus.combat_mode_speed
+	
 	spawn_obstacle_timeout.start()
 	spawn_cloud_timeout.start()
 
@@ -55,14 +68,19 @@ func present_cacti_launcher () -> void:
 
 func enter_combat_phase () -> void:
 	var speed_up_tween: Tween = create_tween()
+	speed_up_tween.tween_property(peace_music,"volume_db",-30.0,2.0)
 	speed_up_tween.tween_property(GameStatus, "movement_speed", GameStatus.combat_mode_speed, 3.0)
 	await speed_up_tween.finished
+	
 	spawn_obstacle_timeout.start()
+	combat_music.play()
 
 func dino_hurt () -> void:
 	spawn_obstacle_timeout.stop()
 	spawn_cloud_timeout.stop()
 	GameStatus.current_dino_state = GameStatus.DINO_STATE.DEAD
+	peace_music.stop()
+	combat_music.stop()
 
 func _process(delta: float) -> void:
 	if GameStatus.current_dino_state == GameStatus.DINO_STATE.ALIVE:
@@ -76,8 +94,9 @@ func shift_obstacles_and_map(delta: float) -> void:
 	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):
 		obstacle.global_position.x += GameStatus.movement_speed * delta
 	for cloud: Node2D in get_tree().get_nodes_in_group("clouds"):
-		cloud.global_position.x += GameStatus.movement_speed * delta * 0.5
+		cloud.global_position.x += GameStatus.movement_speed * delta * 0.25
 	ground.scroll_offset.x += GameStatus.movement_speed * delta
+	mountains.scroll_offset.x += GameStatus.movement_speed * delta * 0.1
 
 func clear_obstacles() -> void:
 	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):

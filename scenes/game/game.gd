@@ -15,8 +15,6 @@ extends Node2D
 @onready var dino: Dino = $Dino
 @onready var dino_spawn: Marker2D = $DinoSpawn
 
-@onready var launcher: Sprite2D = $Launcher
-
 const CLOUD = preload("uid://jkdlgp08b8mr")
 
 func _ready() -> void:
@@ -43,17 +41,19 @@ func dino_hurt () -> void:
 
 func _process(delta: float) -> void:
 	if GameStatus.current_dino_state == GameStatus.DINO_STATE.ALIVE:
-		ground.autoscroll.x = GameStatus.movement_speed
-		shift_obstacles()
-		GameStatus.score += int(delta * 60)
+		#ground.autoscroll.x = GameStatus.movement_speed
+		shift_obstacles(delta)
+		GameStatus.score += delta * 60
 	else:
-		ground.autoscroll.x = 0.0
+		pass
+		#ground.autoscroll.x = 0.0
 
-func shift_obstacles() -> void:
+func shift_obstacles(delta: float) -> void:
 	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):
-		obstacle.global_position.x += GameStatus.movement_speed * .0165
+		obstacle.global_position.x += GameStatus.movement_speed * delta
 	for cloud: Node2D in get_tree().get_nodes_in_group("clouds"):
-		cloud.global_position.x += GameStatus.movement_speed * .0025
+		cloud.global_position.x += GameStatus.movement_speed * delta * 0.1
+	ground.scroll_offset.x += GameStatus.movement_speed * delta
 
 func clear_obstacles() -> void:
 	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):

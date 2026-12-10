@@ -18,4 +18,4 @@ func on_game_over () -> void:
 	animation_player.play("show_game_over")
 
 func _process(_delta: float) -> void: # Update the score label every frame
-	score.text = "SCORE: " + "%08d" % GameStatus.score
+	score.text = "SCORE: " + "%08d" % int(GameStatus.score)

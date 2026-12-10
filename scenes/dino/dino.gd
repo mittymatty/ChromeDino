@@ -5,6 +5,8 @@ class_name Dino extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var gun_component: GunComponent = $GunComponent
 
+@onready var launcher: Sprite2D = $Launcher
+
 var last_frame_in_air: bool = false
 
 const JUMP_VELOCITY = -350.0

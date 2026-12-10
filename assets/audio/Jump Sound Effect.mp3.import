@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://bfsjx2280lmmp"
-path="res://.godot/imported/Jump Sound Effect.mp3-dc4ecb6ec6d97019966e407d83618966.mp3str"
+path="res://.godot/imported/Jump Sound Effect.mp3-46bf396efb0f1312317e88fab80f816a.mp3str"
 
 [deps]
 
-source_file="res://Assets/audio/Jump Sound Effect.mp3"
-dest_files=["res://.godot/imported/Jump Sound Effect.mp3-dc4ecb6ec6d97019966e407d83618966.mp3str"]
+source_file="res://assets/audio/Jump Sound Effect.mp3"
+dest_files=["res://.godot/imported/Jump Sound Effect.mp3-46bf396efb0f1312317e88fab80f816a.mp3str"]
 
 [params]
 

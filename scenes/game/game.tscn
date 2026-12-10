@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dyet1maiyvgvo"]
 
 [ext_resource type="Script" uid="uid://cwbkmasljsfhc" path="res://scenes/game/game.gd" id="1_0sr1o"]
-[ext_resource type="Texture2D" uid="uid://cntu8pd5tx7qw" path="res://assets/environment/SideScrollerMap.png" id="2_kelw5"]
+[ext_resource type="Texture2D" uid="uid://cntu8pd5tx7qw" path="res://Assets/environment/SideScrollerMap.png" id="2_kelw5"]
 [ext_resource type="PackedScene" uid="uid://dtasb2yt7awb4" path="res://scenes/obstacles/cactus_chunk_1.tscn" id="2_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://cb0ek86llb8d0" path="res://scenes/obstacles/cactus_chunk_2.tscn" id="3_5i0tg"]
 [ext_resource type="PackedScene" uid="uid://b1gy5ww85jtx3" path="res://scenes/dino/dino.tscn" id="3_lfrn8"]
@@ -10,9 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://chb4563mn2h1v" path="res://scenes/game_ui/game_ui.tscn" id="5_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://gyvgpwff2bf7" path="res://scenes/obstacles/cactus_chunk_5.tscn" id="6_2a8rs"]
 [ext_resource type="PackedScene" uid="uid://ld0ck77c5h1b" path="res://scenes/obstacles/ptero_chunk_1.tscn" id="7_4j704"]
-[ext_resource type="AudioStream" uid="uid://c7h0kisitmhd3" path="res://assets/audio/Peaceful Journer.mp3" id="8_5jirj"]
-[ext_resource type="Texture2D" uid="uid://bv04n2qrcf55l" path="res://assets/environment/white.png" id="9_kp23o"]
-[ext_resource type="AudioStream" uid="uid://jnvtk5gygtbm" path="res://assets/audio/Not_So_Peaceful_Journey.mp3" id="9_vaxfo"]
+[ext_resource type="AudioStream" uid="uid://c7h0kisitmhd3" path="res://Assets/audio/Peaceful Journer.mp3" id="8_5jirj"]
+[ext_resource type="Texture2D" uid="uid://bv04n2qrcf55l" path="res://Assets/environment/white.png" id="9_kp23o"]
+[ext_resource type="AudioStream" uid="uid://jnvtk5gygtbm" path="res://Assets/audio/Not_So_Peaceful_Journey.mp3" id="9_vaxfo"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mubs4"]
 

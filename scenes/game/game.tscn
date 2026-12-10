@@ -25,6 +25,10 @@ basic_chunks = Array[PackedScene]([ExtResource("2_lfrn8"), ExtResource("3_5i0tg"
 [node name="SpawnObstacleTimeout" type="Timer" parent="." unique_id=1821670791]
 wait_time = 2.0
 
+[node name="SpawnCloudTimeout" type="Timer" parent="." unique_id=1456140519]
+
+[node name="CloudsContainer" type="Node2D" parent="." unique_id=2112924299]
+
 [node name="Dirt" type="Sprite2D" parent="." unique_id=114840519]
 modulate = Color(0.36862746, 0.35686275, 0.14901961, 1)
 position = Vector2(0, 120.5)
@@ -54,6 +58,9 @@ position = Vector2(-101, 23)
 [node name="ObstacleSpawnPoint" type="Marker2D" parent="." unique_id=302001396]
 position = Vector2(215, 78)
 
+[node name="CloudSpawnPoint" type="Marker2D" parent="." unique_id=1108958541]
+position = Vector2(219, -10)
+
 [node name="DinoSpawn" type="Marker2D" parent="." unique_id=1060077360]
 position = Vector2(-169, 65)
 
@@ -61,4 +68,7 @@ position = Vector2(-169, 65)
 position = Vector2(-86, 28)
 zoom = Vector2(3, 3)
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=643838208]
+
 [connection signal="timeout" from="SpawnObstacleTimeout" to="." method="_on_spawn_obstacle_timeout"]
+[connection signal="timeout" from="SpawnCloudTimeout" to="." method="_on_spawn_cloud_timeout_timeout"]

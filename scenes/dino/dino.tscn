@@ -355,6 +355,8 @@ height = 28.0
 collision_layer = 0
 script = ExtResource("1_aeq71")
 
+[node name="Jump" type="AudioStreamPlayer2D" parent="." unique_id=718242153]
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1932114041]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ehfsv")

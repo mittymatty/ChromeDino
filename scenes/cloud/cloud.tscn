@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://jkdlgp08b8mr"]
+
+[ext_resource type="Texture2D" uid="uid://dkpvgy6ss8vnk" path="res://assets/environment/clouds/Cloud1.png" id="1_irude"]
+[ext_resource type="Script" uid="uid://dgxgbh0cc28cm" path="res://scenes/cloud/cloud.gd" id="2_boye3"]
+[ext_resource type="Texture2D" uid="uid://bxa8ej6inyo1y" path="res://assets/environment/clouds/Cloud2.png" id="3_xjskp"]
+[ext_resource type="Texture2D" uid="uid://cnp4moy8n81iy" path="res://assets/environment/clouds/Cloud3.png" id="4_kr143"]
+[ext_resource type="Texture2D" uid="uid://dqsics32jsrn7" path="res://assets/environment/clouds/Cloud4.png" id="5_77kpp"]
+
+[node name="Cloud" type="Sprite2D" unique_id=893195272 groups=["clouds"]]
+modulate = Color(1, 1, 1, 0.5568628)
+texture = ExtResource("1_irude")
+script = ExtResource("2_boye3")
+possible_sprites = Array[CompressedTexture2D]([ExtResource("1_irude"), ExtResource("3_xjskp"), ExtResource("4_kr143"), ExtResource("5_77kpp")])
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2098628868]
+rect = Rect2(-20, -12, 35, 22)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

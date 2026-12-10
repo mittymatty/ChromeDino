@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1kkaf62iqvbe"]
 
 [ext_resource type="Script" uid="uid://bfdfqlalcm3xk" path="res://scenes/projectiles/explosion.gd" id="1_5l78t"]
-[ext_resource type="Texture2D" uid="uid://bchwl35ygcuuo" path="res://assets/Cactus_Projectile.png" id="1_mw36y"]
+[ext_resource type="Texture2D" uid="uid://bv04n2qrcf55l" path="res://assets/environment/white.png" id="2_5l78t"]
 
 [sub_resource type="Curve" id="Curve_5l78t"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -131,7 +131,7 @@ script = ExtResource("1_5l78t")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1334610743]
 rotation = -5.2359877
 scale = Vector2(1e-05, 1e-05)
-texture = ExtResource("1_mw36y")
+texture = ExtResource("2_5l78t")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=364637074]
 emitting = false

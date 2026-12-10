@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	if GameStatus.current_dino_state == GameStatus.DINO_STATE.ALIVE:
 		#ground.autoscroll.x = GameStatus.movement_speed
 		shift_obstacles(delta)
-		GameStatus.score += delta * 60
+		GameStatus.score += GameStatus.score_per_sec * delta
 	else:
 		pass
 		#ground.autoscroll.x = 0.0

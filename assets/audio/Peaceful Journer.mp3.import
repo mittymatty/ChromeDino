@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/Peaceful Journer.mp3-aa06b4f9eb23e5d656f02cb0
 
 [params]
 
-loop=false
-loop_offset=0
+loop=true
+loop_offset=0.5
 bpm=0
 beat_count=0
 bar_beats=4

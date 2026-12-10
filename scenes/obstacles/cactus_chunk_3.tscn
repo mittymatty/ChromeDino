@@ -11,6 +11,7 @@ size = Vector2(56, 27)
 radius = 14.0
 
 [node name="CactusChunk3" unique_id=967141229 instance=ExtResource("1_e2b5l")]
+collision_layer = 10
 
 [node name="Sprite2D" parent="." index="1" unique_id=697804944]
 position = Vector2(-23, -16)

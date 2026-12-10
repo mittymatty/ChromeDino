@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sb4y8o764o3u"
-path="res://.godot/imported/meateor.png-2129ce8fdf274e524d191057cc41f714.ctex"
+uid="uid://droj0317g8208"
+path="res://.godot/imported/Background.png-8389cd81e3c4aee1bb5673e4eef98adf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/meateor.png"
-dest_files=["res://.godot/imported/meateor.png-2129ce8fdf274e524d191057cc41f714.ctex"]
+source_file="res://assets/environment/Background.png"
+dest_files=["res://.godot/imported/Background.png-8389cd81e3c4aee1bb5673e4eef98adf.ctex"]
 
 [params]
 

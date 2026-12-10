@@ -10,6 +10,7 @@ size = Vector2(34, 27)
 size = Vector2(11, 44)
 
 [node name="CactusChunk5" unique_id=967141229 instance=ExtResource("1_mx2lb")]
+collision_layer = 10
 
 [node name="Sprite2D" parent="." index="1" unique_id=697804944]
 position = Vector2(0, -24)

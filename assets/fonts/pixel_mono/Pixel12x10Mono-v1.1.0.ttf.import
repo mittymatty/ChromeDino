@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://epcnpmqxbbmw"
-path="res://.godot/imported/Pixel12x10Mono-v1.1.0.ttf-4668bd129963c4a879093b6169227be7.fontdata"
+path="res://.godot/imported/Pixel12x10Mono-v1.1.0.ttf-af788cdf3d121b69623fcc9435dbdbeb.fontdata"
 
 [deps]
 
-source_file="res://Assets/fonts/pixel_mono/Pixel12x10Mono-v1.1.0.ttf"
-dest_files=["res://.godot/imported/Pixel12x10Mono-v1.1.0.ttf-4668bd129963c4a879093b6169227be7.fontdata"]
+source_file="res://assets/fonts/pixel_mono/Pixel12x10Mono-v1.1.0.ttf"
+dest_files=["res://.godot/imported/Pixel12x10Mono-v1.1.0.ttf-af788cdf3d121b69623fcc9435dbdbeb.fontdata"]
 
 [params]
 

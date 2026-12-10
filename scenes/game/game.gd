@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var basic_chunks: Array[PackedScene]
+@export var combat_chunks: Array[PackedScene]
 
 @onready var ground: Parallax2D = $Ground
 @onready var obstacle_spawn_point: Marker2D = $ObstacleSpawnPoint
@@ -16,11 +17,19 @@ extends Node2D
 @onready var dino_spawn: Marker2D = $DinoSpawn
 
 const CLOUD = preload("uid://jkdlgp08b8mr")
+const CACTI_LAUNCHER = preload("uid://b3ia6qsbdebxh")
+
+signal reached_needed_score
 
 func _ready() -> void:
 	SignalBus.start_game.connect(start_game)
 	SignalBus.hit_hazard.connect(dino_hurt)
 	prepare_game()
+	
+	await reached_needed_score
+	present_cacti_launcher()
+	await SignalBus.gamemode_changed
+	enter_combat_phase()
 
 func prepare_game () -> void:
 	clear_obstacles()
@@ -34,6 +43,22 @@ func start_game () -> void:
 	spawn_obstacle_timeout.start()
 	spawn_cloud_timeout.start()
 
+func present_cacti_launcher () -> void:
+	spawn_obstacle_timeout.stop()
+	var slow_down_tween: Tween = create_tween()
+	slow_down_tween.tween_property(GameStatus, "movement_speed", -100.0, 5.0)
+	await slow_down_tween.finished
+	
+	var cacti_launcher: Node2D = CACTI_LAUNCHER.instantiate()
+	cacti_launcher.global_position = obstacle_spawn_point.global_position
+	obstacles_container.add_child(cacti_launcher)
+
+func enter_combat_phase () -> void:
+	var speed_up_tween: Tween = create_tween()
+	speed_up_tween.tween_property(GameStatus, "movement_speed", GameStatus.combat_mode_speed, 3.0)
+	await speed_up_tween.finished
+	spawn_obstacle_timeout.start()
+
 func dino_hurt () -> void:
 	spawn_obstacle_timeout.stop()
 	spawn_cloud_timeout.stop()
@@ -41,18 +66,17 @@ func dino_hurt () -> void:
 
 func _process(delta: float) -> void:
 	if GameStatus.current_dino_state == GameStatus.DINO_STATE.ALIVE:
-		#ground.autoscroll.x = GameStatus.movement_speed
-		shift_obstacles(delta)
+		shift_obstacles_and_map(delta)
 		GameStatus.score += GameStatus.score_per_sec * delta
-	else:
-		pass
-		#ground.autoscroll.x = 0.0
+	
+	if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.CLASSIC and GameStatus.score >= GameStatus.change_phase_score:
+		reached_needed_score.emit()
 
-func shift_obstacles(delta: float) -> void:
+func shift_obstacles_and_map(delta: float) -> void:
 	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):
 		obstacle.global_position.x += GameStatus.movement_speed * delta
 	for cloud: Node2D in get_tree().get_nodes_in_group("clouds"):
-		cloud.global_position.x += GameStatus.movement_speed * delta * 0.1
+		cloud.global_position.x += GameStatus.movement_speed * delta * 0.5
 	ground.scroll_offset.x += GameStatus.movement_speed * delta
 
 func clear_obstacles() -> void:
@@ -61,7 +85,7 @@ func clear_obstacles() -> void:
 
 func _on_spawn_obstacle_timeout() -> void:
 	spawn_obstacle_timeout.wait_time = randf_range(GameStatus.min_obstacle_interval,GameStatus.max_obstacle_interval)
-	var new_chunk: Node2D = basic_chunks.pick_random().instantiate()
+	var new_chunk: Node2D = basic_chunks.pick_random().instantiate() if GameStatus.GAMEPLAY_STATE.CLASSIC else combat_chunks.pick_random().instantiate()
 	new_chunk.global_position = obstacle_spawn_point.global_position
 	obstacles_container.add_child(new_chunk)
 

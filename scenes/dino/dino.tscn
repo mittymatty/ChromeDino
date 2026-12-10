@@ -376,6 +376,15 @@ monitorable = false
 [node name="Standing" type="CollisionPolygon2D" parent="StandingHurtbox" unique_id=242465713]
 polygon = PackedVector2Array(14, -11, 14, -4, 3, 16, -5, 16, -12, -1, 1, -11)
 
+[node name="CollectionBox" type="Area2D" parent="." unique_id=1766931733]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="Yup" type="CollisionPolygon2D" parent="CollectionBox" unique_id=84552801]
+modulate = Color(1, 1, 0.27058825, 1)
+polygon = PackedVector2Array(19, 0, 19, 12, 3, 16, -5, 16, -12, -1)
+
 [node name="CrouchingHurtbox" type="Area2D" parent="." unique_id=871641183]
 collision_layer = 0
 collision_mask = 2
@@ -395,6 +404,7 @@ reload_timer = NodePath("../ReloadCooldown")
 max_ammo = 5
 
 [node name="Launcher" type="Sprite2D" parent="." unique_id=112798986]
+visible = false
 position = Vector2(7, 5)
 texture = ExtResource("8_23ti4")
 
@@ -410,4 +420,5 @@ wait_time = 0.25
 one_shot = true
 
 [connection signal="area_entered" from="StandingHurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_entered" from="CollectionBox" to="." method="_on_collection_box_area_entered"]
 [connection signal="area_entered" from="CrouchingHurtbox" to="." method="_on_hurtbox_area_entered"]

@@ -83,3 +83,10 @@ func _ready() -> void:
 
 func _on_hurtbox_area_entered(_area: Area2D) -> void:
 	SignalBus.hit_hazard.emit() # Basically the "death" signal. these hurtboxes can only detect obstacles, not the map
+
+
+func _on_collection_box_area_entered(area: Area2D) -> void:
+	area.queue_free()
+	launcher.visible = true
+	GameStatus.current_gameplay_state = GameStatus.GAMEPLAY_STATE.COMBAT
+	SignalBus.gamemode_changed.emit()

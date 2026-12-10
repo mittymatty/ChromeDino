@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://d0ysx0y4fqcb2"]
+
+[ext_resource type="Texture2D" uid="uid://bo6bgi40q2ofe" path="res://assets/environment/UFO.png" id="1_bcm52"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqm62"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4t1i8"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nenq"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(896, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4u7g4"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(960, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5vj0"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(1024, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvcbq"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(1088, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwpo1"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xw38"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6mra"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73esb"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hwri"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bynug"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3xe1"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkx01"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qq1i"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmrar"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5b0me"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jp8k"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4xr3"]
+atlas = ExtResource("1_bcm52")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mubs4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aqm62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4t1i8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4nenq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4u7g4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5vj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvcbq")
+}],
+"loop": 1,
+"name": &"flying",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwpo1")
+}],
+"loop": 1,
+"name": &"landed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xw38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6mra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73esb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hwri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bynug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3xe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkx01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qq1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmrar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5b0me")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jp8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4xr3")
+}],
+"loop": 1,
+"name": &"liftoff",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mubs4"]
+size = Vector2(50, 39)
+
+[node name="UFO" type="Area2D" unique_id=1792711169]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=834836067]
+sprite_frames = SubResource("SpriteFrames_mubs4")
+animation = &"landed"
+autoplay = "landed"
+frame_progress = 0.08761703
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=58626993]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_mubs4")

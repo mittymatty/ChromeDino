@@ -11,6 +11,7 @@ size = Vector2(45, 26)
 size = Vector2(23, 23)
 
 [node name="CactusChunk4" unique_id=967141229 instance=ExtResource("1_uypmm")]
+collision_layer = 10
 
 [node name="VisibleOnScreenNotifier2D" parent="." index="0" unique_id=1695499200]
 rect = Rect2(-31, -30, 69, 40)

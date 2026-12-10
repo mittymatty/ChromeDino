@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://buxfxd7w2oln2"]
+
+[ext_resource type="PackedScene" uid="uid://c4kicblhkao5d" path="res://scenes/enemy_dinos/enemy_dino_base.tscn" id="1_mq5cl"]
+[ext_resource type="Texture2D" uid="uid://bct8smua8sjtj" path="res://assets/enemy_dinos/Stegosaurus.png" id="2_b7le0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8y3jk"]
+atlas = ExtResource("2_b7le0")
+region = Rect2(45, 0, 45, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3aggp"]
+atlas = ExtResource("2_b7le0")
+region = Rect2(90, 0, 45, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8j3e"]
+atlas = ExtResource("2_b7le0")
+region = Rect2(135, 0, 45, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1151c"]
+atlas = ExtResource("2_b7le0")
+region = Rect2(180, 0, 45, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ridi"]
+atlas = ExtResource("2_b7le0")
+region = Rect2(225, 0, 45, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnttq"]
+atlas = ExtResource("2_b7le0")
+region = Rect2(270, 0, 45, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30a12"]
+atlas = ExtResource("2_b7le0")
+region = Rect2(315, 0, 45, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uv13l"]
+atlas = ExtResource("2_b7le0")
+region = Rect2(360, 0, 45, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mubs4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8y3jk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3aggp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8j3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1151c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ridi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnttq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30a12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uv13l")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Stegosaurus" unique_id=1226148067 instance=ExtResource("1_mq5cl")]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" parent_id_path=PackedInt32Array(932999418) index="0" unique_id=1625185199]
+sprite_frames = SubResource("SpriteFrames_mubs4")
+frame_progress = 0.2396608
+flip_h = true
+
+[node name="CollisionPolygon2D" parent="." index="1" unique_id=1511494708]
+scale = Vector2(-1, 1)
+polygon = PackedVector2Array(-21, 3, -21, -2, -1, -9, 14, 1, 9, 12, -13, 12)

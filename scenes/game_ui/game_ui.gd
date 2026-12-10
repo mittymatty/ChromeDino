@@ -8,6 +8,7 @@ extends Control
 func _ready() -> void:
 	SignalBus.start_game.connect(on_game_start)
 	SignalBus.hit_hazard.connect(on_game_over)
+	SignalBus.gamemode_changed.connect(Callable.create(animation_player,"play").bind("hide_required_score_bar"))
 	required_score_bar.max_value = GameStatus.change_phase_score
 
 func on_game_start () -> void:

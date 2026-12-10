@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://jnvtk5gygtbm"
-path="res://.godot/imported/Not_So_Peaceful_Journey.mp3-44491579bca5c2e50953091b0d13aa8e.mp3str"
+path="res://.godot/imported/Not_So_Peaceful_Journey.mp3-37159e54aeaac3c7960e06a8299611f3.mp3str"
 
 [deps]
 
-source_file="res://Assets/audio/Not_So_Peaceful_Journey.mp3"
-dest_files=["res://.godot/imported/Not_So_Peaceful_Journey.mp3-44491579bca5c2e50953091b0d13aa8e.mp3str"]
+source_file="res://assets/audio/Not_So_Peaceful_Journey.mp3"
+dest_files=["res://.godot/imported/Not_So_Peaceful_Journey.mp3-37159e54aeaac3c7960e06a8299611f3.mp3str"]
 
 [params]
 

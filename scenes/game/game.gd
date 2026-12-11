@@ -5,23 +5,24 @@ extends Node2D
 
 @onready var ground: Parallax2D = $Ground
 @onready var mountains: Parallax2D = $Mountains
-@onready var obstacle_spawn_point: Marker2D = $ObstacleSpawnPoint
 @onready var obstacles_container: Node2D = $ObstaclesContainer
 
-@onready var cloud_spawn_point: Marker2D = $CloudSpawnPoint
 @onready var clouds_container: Node2D = $CloudsContainer
 
 @onready var spawn_obstacle_timeout: Timer = $SpawnObstacleTimeout
 @onready var spawn_cloud_timeout: Timer = $SpawnCloudTimeout
 
 @onready var dino: Dino = $Dino
-@onready var dino_spawn: Marker2D = $DinoSpawn
 
-@onready var stego_spawn_point_rear: Marker2D = $StegoSpawnPointRear
-@onready var stego_spawn_point_front: Marker2D = $StegoSpawnPointFront
+@onready var obstacle_spawn_point: Marker2D = $Spawns/ObstacleSpawnPoint
+@onready var stego_spawn_point_rear: Marker2D = $Spawns/StegoSpawnPointRear
+@onready var stego_spawn_point_front: Marker2D = $Spawns/StegoSpawnPointFront
+@onready var cloud_spawn_point: Marker2D = $Spawns/CloudSpawnPoint
+@onready var dino_spawn: Marker2D = $Spawns/DinoSpawn
 
 @onready var peace_music: AudioStreamPlayer = $PeaceMusic
 @onready var combat_music: AudioStreamPlayer = $CombatMusic
+@onready var score_sound: AudioStreamPlayer = $ScoreSound
 
 const CLOUD = preload("uid://jkdlgp08b8mr")
 const CACTI_LAUNCHER = preload("uid://b3ia6qsbdebxh")
@@ -31,6 +32,7 @@ signal reached_needed_score
 func _ready() -> void:
 	SignalBus.start_game.connect(start_game)
 	SignalBus.hit_hazard.connect(dino_hurt)
+	SignalBus.enemy_defeated.connect(on_enemy_defeated)
 	prepare_game()
 
 func prepare_game () -> void:
@@ -62,7 +64,7 @@ func start_game () -> void:
 func present_cacti_launcher () -> void:
 	spawn_obstacle_timeout.stop()
 	await get_tree().create_timer(3.0).timeout
-	if GameStatus.current_dino_state != GameStatus.DINO_STATE.ALIVE: return
+	if GameStatus.current_dino_state != GameStatus.DINO_STATE.ALIVE : return
 	var slow_down_tween: Tween = create_tween()
 	slow_down_tween.tween_property(GameStatus, "movement_speed", -100.0, 3.0)
 	await slow_down_tween.finished
@@ -79,6 +81,10 @@ func enter_combat_phase () -> void:
 	
 	spawn_obstacle_timeout.start()
 	combat_music.play()
+
+func on_enemy_defeated () -> void:
+	score_sound.play()
+	GameStatus.score += 200.0
 
 func dino_hurt () -> void:
 	spawn_obstacle_timeout.stop()

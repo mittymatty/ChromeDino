@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d2kc6sld3faxw"]
+
+[ext_resource type="Texture2D" uid="uid://ca633h4ft1ubn" path="res://assets/ui/reticle.png" id="1_yus6i"]
+[ext_resource type="Script" uid="uid://cfrf7omeinwmy" path="res://scenes/game_ui/reticle.gd" id="2_kn6bx"]
+
+[node name="reticle" type="Sprite2D" unique_id=340977330]
+modulate = Color(4.6817894, 4.6817894, 4.6817894, 0.76500005)
+texture = ExtResource("1_yus6i")
+script = ExtResource("2_kn6bx")

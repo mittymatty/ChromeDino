@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ddn6by0tclct3"]
+
+[ext_resource type="PackedScene" uid="uid://bokawuun2xrnf" path="res://scenes/obstacles/obstacle_base.tscn" id="1_mpblq"]
+[ext_resource type="PackedScene" uid="uid://cqst7e8im0mcw" path="res://scenes/enemy_dinos/pterodactyl.tscn" id="2_4jhoy"]
+
+[node name="ObstacleBase" unique_id=967141229 instance=ExtResource("1_mpblq")]
+
+[node name="pterodactyl" parent="." index="4" unique_id=1226148067 instance=ExtResource("2_4jhoy")]
+position = Vector2(16, -16)
+
+[node name="pterodactyl3" parent="." index="5" unique_id=1298786954 instance=ExtResource("2_4jhoy")]
+position = Vector2(0, -38)
+
+[node name="pterodactyl2" parent="." index="6" unique_id=1803438472 instance=ExtResource("2_4jhoy")]
+position = Vector2(-16, -61)

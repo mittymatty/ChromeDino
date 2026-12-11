@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bfdfqlalcm3xk" path="res://scenes/projectiles/explosion.gd" id="1_5l78t"]
 [ext_resource type="Texture2D" uid="uid://cg4i545eb6peo" path="res://assets/environment/THE_SUN.png" id="2_5l78t"]
+[ext_resource type="AudioStream" uid="uid://cj6dudr76u7k3" path="res://assets/sfx/explosion.mp3" id="3_lbule"]
 
 [sub_resource type="Curve" id="Curve_5l78t"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -64,7 +65,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_lbule"]
 resource_name = "explode"
-length = 0.5
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -127,6 +128,9 @@ radius = 0.01
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("1_5l78t")
+
+[node name="Explosion" type="AudioStreamPlayer2D" parent="." unique_id=1588125090]
+stream = ExtResource("3_lbule")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1334610743]
 rotation = -5.2359877

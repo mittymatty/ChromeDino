@@ -11,18 +11,30 @@
 [ext_resource type="PackedScene" uid="uid://gyvgpwff2bf7" path="res://scenes/obstacles/cactus_chunk_5.tscn" id="6_2a8rs"]
 [ext_resource type="PackedScene" uid="uid://ld0ck77c5h1b" path="res://scenes/obstacles/ptero_chunk_1.tscn" id="7_4j704"]
 [ext_resource type="AudioStream" uid="uid://c7h0kisitmhd3" path="res://assets/music/Peaceful Journer.mp3" id="8_5jirj"]
+[ext_resource type="PackedScene" uid="uid://ddn6by0tclct3" path="res://scenes/obstacles/ptero_chunk_2.tscn" id="8_5v6r0"]
 [ext_resource type="PackedScene" uid="uid://b8ui1hn8nnxt7" path="res://scenes/enemy_dinos/stegosaurus_front.tscn" id="9_3xj4h"]
 [ext_resource type="Texture2D" uid="uid://bv04n2qrcf55l" path="res://assets/environment/white.png" id="9_kp23o"]
 [ext_resource type="AudioStream" uid="uid://jnvtk5gygtbm" path="res://assets/music/Not_So_Peaceful_Journey.mp3" id="9_vaxfo"]
 [ext_resource type="Texture2D" uid="uid://droj0317g8208" path="res://assets/environment/Background.png" id="11_ftsea"]
+[ext_resource type="AudioStream" uid="uid://dv3ixmxal61lt" path="res://assets/sfx/score.mp3" id="11_pg2xm"]
 [ext_resource type="PackedScene" uid="uid://buxfxd7w2oln2" path="res://scenes/enemy_dinos/stegosaurus.tscn" id="15_otnwt"]
+[ext_resource type="PackedScene" uid="uid://cs8uudgt3h16b" path="res://scenes/meteor/meteor.tscn" id="17_gc57s"]
+[ext_resource type="PackedScene" uid="uid://d2kc6sld3faxw" path="res://scenes/game_ui/reticle.tscn" id="18_uyinl"]
+[ext_resource type="PackedScene" uid="uid://db8ttv6t6q6nk" path="res://scenes/shake_camera/shake_camera.tscn" id="19_10c2w"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mubs4"]
 
 [node name="Game" type="Node2D" unique_id=7857185]
 script = ExtResource("1_0sr1o")
 basic_chunks = Array[PackedScene]([ExtResource("2_lfrn8"), ExtResource("3_5i0tg"), ExtResource("4_bdhmt"), ExtResource("5_87uf6"), ExtResource("6_2a8rs"), ExtResource("7_4j704")])
-combat_chunks = Array[PackedScene]([ExtResource("3_5i0tg"), ExtResource("4_bdhmt"), ExtResource("5_87uf6"), ExtResource("6_2a8rs"), ExtResource("7_4j704"), ExtResource("15_otnwt"), ExtResource("9_3xj4h")])
+combat_chunks = Array[PackedScene]([ExtResource("3_5i0tg"), ExtResource("4_bdhmt"), ExtResource("5_87uf6"), ExtResource("6_2a8rs"), ExtResource("7_4j704"), ExtResource("8_5v6r0"), ExtResource("15_otnwt"), ExtResource("9_3xj4h")])
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=257511394]
+
+[node name="GameUI" parent="UI" unique_id=2047544328 instance=ExtResource("5_lfrn8")]
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=1258723197]
+stream = ExtResource("11_pg2xm")
 
 [node name="PeaceMusic" type="AudioStreamPlayer" parent="." unique_id=643838208]
 stream = ExtResource("8_5jirj")
@@ -36,14 +48,54 @@ volume_db = -8.0
 bus = &"Music"
 parameters/looping = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=257511394]
-
-[node name="GameUI" parent="CanvasLayer" unique_id=2047544328 instance=ExtResource("5_lfrn8")]
-
 [node name="SpawnObstacleTimeout" type="Timer" parent="." unique_id=1821670791]
 wait_time = 2.0
 
 [node name="SpawnCloudTimeout" type="Timer" parent="." unique_id=1456140519]
+
+[node name="ShakeCamera" parent="." unique_id=1099897639 instance=ExtResource("19_10c2w")]
+position = Vector2(-86, 28)
+zoom = Vector2(3, 3)
+
+[node name="reticle" parent="." unique_id=340977330 instance=ExtResource("18_uyinl")]
+z_index = 5
+position = Vector2(67, 22)
+scale = Vector2(0.25, 0.25)
+
+[node name="MapCollision" type="StaticBody2D" parent="." unique_id=615308492]
+position = Vector2(0, 76)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapCollision" unique_id=453260153]
+position = Vector2(1, 5)
+shape = SubResource("WorldBoundaryShape2D_mubs4")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=257402956]
+
+[node name="ObstacleSpawnPoint" type="Marker2D" parent="Spawns" unique_id=302001396]
+position = Vector2(215, 78)
+
+[node name="StegoSpawnPointRear" type="Marker2D" parent="Spawns" unique_id=218689191]
+position = Vector2(-348, 57)
+
+[node name="StegoSpawnPointFront" type="Marker2D" parent="Spawns" unique_id=19148420]
+position = Vector2(265, 57)
+
+[node name="CloudSpawnPoint" type="Marker2D" parent="Spawns" unique_id=1108958541]
+position = Vector2(219, -10)
+
+[node name="DinoSpawn" type="Marker2D" parent="Spawns" unique_id=1060077360]
+position = Vector2(-169, 65)
+
+[node name="CloudsContainer" type="Node2D" parent="." unique_id=2112924299]
+
+[node name="Meteor" parent="." unique_id=643979450 instance=ExtResource("17_gc57s")]
+position = Vector2(-86, 28)
+
+[node name="Dirt" type="Sprite2D" parent="." unique_id=114840519]
+modulate = Color(0.36862746, 0.27450982, 0, 1)
+position = Vector2(0, 120.5)
+scale = Vector2(50, 5)
+texture = ExtResource("9_kp23o")
 
 [node name="Mountains" type="Parallax2D" parent="." unique_id=2016048262]
 scroll_offset = Vector2(-2, -11)
@@ -54,14 +106,6 @@ repeat_times = 3
 position = Vector2(515, 64)
 texture = ExtResource("11_ftsea")
 
-[node name="CloudsContainer" type="Node2D" parent="." unique_id=2112924299]
-
-[node name="Dirt" type="Sprite2D" parent="." unique_id=114840519]
-modulate = Color(0.36862746, 0.27450982, 0, 1)
-position = Vector2(0, 120.5)
-scale = Vector2(50, 5)
-texture = ExtResource("9_kp23o")
-
 [node name="Ground" type="Parallax2D" parent="." unique_id=1122036256]
 scroll_offset = Vector2(-2, -11)
 repeat_size = Vector2(1400, 0)
@@ -71,36 +115,10 @@ modulate = Color(1, 0.7647059, 0, 1)
 position = Vector2(300, 85)
 texture = ExtResource("2_kelw5")
 
-[node name="MapCollision" type="StaticBody2D" parent="." unique_id=615308492]
-position = Vector2(0, 76)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MapCollision" unique_id=453260153]
-position = Vector2(1, 5)
-shape = SubResource("WorldBoundaryShape2D_mubs4")
-
 [node name="ObstaclesContainer" type="Node2D" parent="." unique_id=1623636748]
 
 [node name="Dino" parent="." unique_id=298473168 instance=ExtResource("3_lfrn8")]
-position = Vector2(-101, 23)
-
-[node name="ObstacleSpawnPoint" type="Marker2D" parent="." unique_id=302001396]
-position = Vector2(215, 78)
-
-[node name="StegoSpawnPointRear" type="Marker2D" parent="." unique_id=218689191]
-position = Vector2(-348, 57)
-
-[node name="StegoSpawnPointFront" type="Marker2D" parent="." unique_id=19148420]
-position = Vector2(265, 57)
-
-[node name="CloudSpawnPoint" type="Marker2D" parent="." unique_id=1108958541]
-position = Vector2(219, -10)
-
-[node name="DinoSpawn" type="Marker2D" parent="." unique_id=1060077360]
-position = Vector2(-169, 65)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1993158760]
-position = Vector2(-86, 28)
-zoom = Vector2(3, 3)
+position = Vector2(-223, 34)
 
 [connection signal="timeout" from="SpawnObstacleTimeout" to="." method="_on_spawn_obstacle_timeout"]
 [connection signal="timeout" from="SpawnCloudTimeout" to="." method="_on_spawn_cloud_timeout_timeout"]

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cs8uudgt3h16b"]
+
+[ext_resource type="Texture2D" uid="uid://sb4y8o764o3u" path="res://assets/meateor.png" id="1_2r85p"]
+
+[sub_resource type="Animation" id="Animation_2r85p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Meateor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(170, -81)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Meateor:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_5jmab"]
+resource_name = "crash_land"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Meateor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(170, -81), Vector2(-180, 60)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Meateor:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 3.3161256]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6vvch"]
+_data = {
+&"RESET": SubResource("Animation_2r85p"),
+&"crash_land": SubResource("Animation_5jmab")
+}
+
+[node name="Meteor" type="Node2D" unique_id=643979450]
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=2089793394]
+
+[node name="Meateor" type="Sprite2D" parent="." unique_id=330693298]
+position = Vector2(170, -81)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_2r85p")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Meateor" unique_id=1715842028]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=16954124]
+enabled = false
+zoom = Vector2(3, 3)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2140798043]
+libraries/ = SubResource("AnimationLibrary_6vvch")

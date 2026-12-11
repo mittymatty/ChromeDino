@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://depwrf2ivtyy"
+path="res://.godot/imported/meteorite.mp3-ba8ed87332ff7f4d9fe2765fedf32928.mp3str"
+
+[deps]
+
+source_file="res://assets/Game SFX/meteorite.mp3"
+dest_files=["res://.godot/imported/meteorite.mp3-ba8ed87332ff7f4d9fe2765fedf32928.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

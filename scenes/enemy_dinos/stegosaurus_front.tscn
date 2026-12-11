@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b8ui1hn8nnxt7"]
+
+[ext_resource type="PackedScene" uid="uid://buxfxd7w2oln2" path="res://scenes/enemy_dinos/stegosaurus.tscn" id="1_6csi3"]
+
+[node name="StegosaurusFront" unique_id=1226148067 instance=ExtResource("1_6csi3")]

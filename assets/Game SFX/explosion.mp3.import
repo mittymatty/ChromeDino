@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cj6dudr76u7k3"
+path="res://.godot/imported/explosion.mp3-3bcdebfdcc13826f77bb2ff0e6dc9632.mp3str"
+
+[deps]
+
+source_file="res://assets/Game SFX/explosion.mp3"
+dest_files=["res://.godot/imported/explosion.mp3-3bcdebfdcc13826f77bb2ff0e6dc9632.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

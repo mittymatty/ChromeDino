@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://btrj5qyywicpj" path="res://scenes/dino/dino.gd" id="1_aeq71"]
 [ext_resource type="Texture2D" uid="uid://bta6aljcli3mb" path="res://assets/dino/ChromeDino.png" id="1_imme7"]
 [ext_resource type="Texture2D" uid="uid://bdlyiacctx2n4" path="res://assets/dino/ChromeDino_Angry.png" id="2_3gmm6"]
+[ext_resource type="AudioStream" uid="uid://bfsjx2280lmmp" path="res://assets/audio/Jump Sound Effect.mp3" id="2_igvtv"]
+[ext_resource type="AudioStream" uid="uid://cendiee0m1mxi" path="res://assets/audio/die_sound.mp3" id="3_23ti4"]
 [ext_resource type="Texture2D" uid="uid://c4p8kfply0onc" path="res://assets/dino/ChromeDino_Chill.png" id="3_cxexd"]
 [ext_resource type="Texture2D" uid="uid://c0g0rgufle6qn" path="res://assets/dino/ChromeDino_Death.png" id="5_tsobs"]
 [ext_resource type="PackedScene" uid="uid://lolo2330r025" path="res://scenes/components/gun_component.tscn" id="6_vovdh"]
@@ -355,7 +357,14 @@ height = 28.0
 collision_layer = 0
 script = ExtResource("1_aeq71")
 
-[node name="Jump" type="AudioStreamPlayer2D" parent="." unique_id=718242153]
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=718242153]
+stream = ExtResource("2_igvtv")
+volume_db = -6.0
+pitch_scale = 0.8
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=155010652]
+stream = ExtResource("3_23ti4")
+volume_db = -3.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1932114041]
 texture_filter = 1
@@ -412,7 +421,7 @@ texture = ExtResource("8_23ti4")
 position = Vector2(13, 0)
 
 [node name="LauncherCooldown" type="Timer" parent="." unique_id=2059621655]
-wait_time = 0.25
+wait_time = 0.15
 one_shot = true
 
 [node name="ReloadCooldown" type="Timer" parent="." unique_id=1488061032]

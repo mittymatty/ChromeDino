@@ -17,9 +17,10 @@ extends Node2D
 @onready var dino: Dino = $Dino
 @onready var dino_spawn: Marker2D = $DinoSpawn
 
+@onready var stego_spawn_point: Marker2D = $StegoSpawnPoint
+
 @onready var peace_music: AudioStreamPlayer = $PeaceMusic
 @onready var combat_music: AudioStreamPlayer = $CombatMusic
-
 
 const CLOUD = preload("uid://jkdlgp08b8mr")
 const CACTI_LAUNCHER = preload("uid://b3ia6qsbdebxh")
@@ -30,11 +31,6 @@ func _ready() -> void:
 	SignalBus.start_game.connect(start_game)
 	SignalBus.hit_hazard.connect(dino_hurt)
 	prepare_game()
-	
-	await reached_needed_score
-	present_cacti_launcher()
-	await SignalBus.gamemode_changed
-	enter_combat_phase()
 
 func prepare_game () -> void:
 	clear_obstacles()
@@ -55,11 +51,19 @@ func start_game () -> void:
 	
 	spawn_obstacle_timeout.start()
 	spawn_cloud_timeout.start()
+	
+	if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.CLASSIC:
+		await reached_needed_score
+		present_cacti_launcher()
+		await SignalBus.gamemode_changed
+		enter_combat_phase()
 
 func present_cacti_launcher () -> void:
 	spawn_obstacle_timeout.stop()
+	await get_tree().create_timer(3.0).timeout
+	if GameStatus.current_dino_state != GameStatus.DINO_STATE.ALIVE: return
 	var slow_down_tween: Tween = create_tween()
-	slow_down_tween.tween_property(GameStatus, "movement_speed", -100.0, 5.0)
+	slow_down_tween.tween_property(GameStatus, "movement_speed", -100.0, 3.0)
 	await slow_down_tween.finished
 	
 	var cacti_launcher: Node2D = CACTI_LAUNCHER.instantiate()
@@ -101,11 +105,13 @@ func shift_obstacles_and_map(delta: float) -> void:
 func clear_obstacles() -> void:
 	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):
 		obstacle.queue_free()
+	for enemy: Node2D in get_tree().get_nodes_in_group("enemy_dinos"):
+		enemy.queue_free()
 
 func _on_spawn_obstacle_timeout() -> void:
 	spawn_obstacle_timeout.wait_time = randf_range(GameStatus.min_obstacle_interval,GameStatus.max_obstacle_interval)
-	var new_chunk: Node2D = basic_chunks.pick_random().instantiate() if GameStatus.GAMEPLAY_STATE.CLASSIC else combat_chunks.pick_random().instantiate()
-	new_chunk.global_position = obstacle_spawn_point.global_position
+	var new_chunk: Node2D = basic_chunks.pick_random().instantiate() if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.CLASSIC else combat_chunks.pick_random().instantiate()
+	new_chunk.global_position = obstacle_spawn_point.global_position if !new_chunk is EnemyDino else stego_spawn_point.global_position
 	obstacles_container.add_child(new_chunk)
 
 func _on_spawn_cloud_timeout_timeout() -> void:

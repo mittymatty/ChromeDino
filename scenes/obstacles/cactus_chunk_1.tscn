@@ -11,7 +11,7 @@ radius = 12.0
 [node name="CactusChunk1" unique_id=967141229 instance=ExtResource("1_0du5p")]
 collision_layer = 10
 
-[node name="Sprite2D" parent="." index="1" unique_id=697804944]
+[node name="Sprite2D" parent="Visuals" parent_id_path=PackedInt32Array(559813515) index="0" unique_id=697804944]
 position = Vector2(0, -16)
 texture = SubResource("CompressedTexture2D_0du5p")
 

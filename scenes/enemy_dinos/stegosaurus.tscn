@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://buxfxd7w2oln2"]
 
 [ext_resource type="PackedScene" uid="uid://c4kicblhkao5d" path="res://scenes/enemy_dinos/enemy_dino_base.tscn" id="1_mq5cl"]
+[ext_resource type="Script" uid="uid://doqu8hcmivoee" path="res://scenes/enemy_dinos/stegosaurus.gd" id="2_8l6c2"]
 [ext_resource type="Texture2D" uid="uid://bct8smua8sjtj" path="res://assets/enemy_dinos/Stegosaurus.png" id="2_b7le0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8y3jk"]
@@ -63,17 +64,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_uv13l")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"run",
 "speed": 12.0
 }]
 
-[node name="Stegosaurus" unique_id=1226148067 instance=ExtResource("1_mq5cl")]
+[node name="Stegosaurus" unique_id=1226148067 groups=["enemy_dinos"] instance=ExtResource("1_mq5cl")]
+collision_mask = 2
+script = ExtResource("2_8l6c2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" parent_id_path=PackedInt32Array(932999418) index="0" unique_id=1625185199]
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_mubs4")
-frame_progress = 0.2396608
+animation = &"run"
+autoplay = "run"
 flip_h = true
 
 [node name="CollisionPolygon2D" parent="." index="1" unique_id=1511494708]
-scale = Vector2(-1, 1)
+position = Vector2(-5.0000005, 0)
+scale = Vector2(-1.5, 1.5)
 polygon = PackedVector2Array(-21, 3, -21, -2, -1, -9, 14, 1, 9, 12, -13, 12)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

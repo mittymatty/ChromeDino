@@ -18,11 +18,8 @@ func _on_body_entered(_body: PhysicsBody2D):
 	create_explosion()
 	queue_free()
 
-
-
 func _on_life_timer_timeout() -> void:
 	queue_free()
-
 
 func _on_area_entered(_area: Area2D) -> void:
 	create_explosion()

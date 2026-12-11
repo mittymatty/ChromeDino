@@ -7,6 +7,9 @@ class_name Dino extends CharacterBody2D
 
 @onready var launcher: Sprite2D = $Launcher
 
+@onready var jump_sound: AudioStreamPlayer2D = $JumpSound
+@onready var die_sound: AudioStreamPlayer2D = $DieSound
+
 var last_frame_in_air: bool = false
 
 const JUMP_VELOCITY = -350.0
@@ -39,6 +42,7 @@ func jump () -> void:
 	var dead: bool = GameStatus.current_dino_state == GameStatus.DINO_STATE.DEAD
 	if !dead and is_on_floor(): #Idle or alive
 		velocity.y = JUMP_VELOCITY
+		jump_sound.play()
 	elif dead: # Is dead
 		SignalBus.start_game.emit()
 	jumped.emit()
@@ -83,12 +87,13 @@ func _ready() -> void:
 	# The UI also listens for this signal, and uses it to hide the "jump to start" message
 
 func _on_hurtbox_area_entered(_area: Area2D) -> void:
+	die_sound.play()
 	SignalBus.hit_hazard.emit() # Basically the "death" signal. these hurtboxes can only detect obstacles, not the map
 
 
 func _on_collection_box_area_entered(area: Area2D) -> void:
-	if area.name == "CactiLauncher":
-		area.queue_free()
-		launcher.visible = true
-		GameStatus.current_gameplay_state = GameStatus.GAMEPLAY_STATE.COMBAT
-		SignalBus.gamemode_changed.emit()
+	#if area.name == "CactiLauncher":
+	area.queue_free()
+	launcher.visible = true
+	GameStatus.current_gameplay_state = GameStatus.GAMEPLAY_STATE.COMBAT
+	SignalBus.gamemode_changed.emit()

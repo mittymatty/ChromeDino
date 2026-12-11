@@ -38,6 +38,8 @@ folder_colors={
 
 obstacles=""
 clouds=""
+cacti=""
+enemy_dinos=""
 
 [input]
 

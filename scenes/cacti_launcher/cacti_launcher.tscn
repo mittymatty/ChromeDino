@@ -81,6 +81,7 @@ libraries/ = SubResource("AnimationLibrary_n6mo4")
 autoplay = &"move"
 
 [node name="Label" type="Label" parent="." unique_id=737251407]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

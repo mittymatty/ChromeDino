@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://gyvgpwff2bf7" path="res://scenes/obstacles/cactus_chunk_5.tscn" id="6_2a8rs"]
 [ext_resource type="PackedScene" uid="uid://ld0ck77c5h1b" path="res://scenes/obstacles/ptero_chunk_1.tscn" id="7_4j704"]
 [ext_resource type="AudioStream" uid="uid://c7h0kisitmhd3" path="res://assets/music/Peaceful Journer.mp3" id="8_5jirj"]
+[ext_resource type="PackedScene" uid="uid://b8ui1hn8nnxt7" path="res://scenes/enemy_dinos/stegosaurus_front.tscn" id="9_3xj4h"]
 [ext_resource type="Texture2D" uid="uid://bv04n2qrcf55l" path="res://assets/environment/white.png" id="9_kp23o"]
 [ext_resource type="AudioStream" uid="uid://jnvtk5gygtbm" path="res://assets/music/Not_So_Peaceful_Journey.mp3" id="9_vaxfo"]
 [ext_resource type="Texture2D" uid="uid://droj0317g8208" path="res://assets/environment/Background.png" id="11_ftsea"]
@@ -21,7 +22,7 @@
 [node name="Game" type="Node2D" unique_id=7857185]
 script = ExtResource("1_0sr1o")
 basic_chunks = Array[PackedScene]([ExtResource("2_lfrn8"), ExtResource("3_5i0tg"), ExtResource("4_bdhmt"), ExtResource("5_87uf6"), ExtResource("6_2a8rs"), ExtResource("7_4j704")])
-combat_chunks = Array[PackedScene]([ExtResource("3_5i0tg"), ExtResource("4_bdhmt"), ExtResource("5_87uf6"), ExtResource("6_2a8rs"), ExtResource("7_4j704"), ExtResource("15_otnwt"), ExtResource("15_otnwt")])
+combat_chunks = Array[PackedScene]([ExtResource("3_5i0tg"), ExtResource("4_bdhmt"), ExtResource("5_87uf6"), ExtResource("6_2a8rs"), ExtResource("7_4j704"), ExtResource("15_otnwt"), ExtResource("9_3xj4h")])
 
 [node name="PeaceMusic" type="AudioStreamPlayer" parent="." unique_id=643838208]
 stream = ExtResource("8_5jirj")
@@ -85,8 +86,11 @@ position = Vector2(-101, 23)
 [node name="ObstacleSpawnPoint" type="Marker2D" parent="." unique_id=302001396]
 position = Vector2(215, 78)
 
-[node name="StegoSpawnPoint" type="Marker2D" parent="." unique_id=218689191]
+[node name="StegoSpawnPointRear" type="Marker2D" parent="." unique_id=218689191]
 position = Vector2(-348, 57)
+
+[node name="StegoSpawnPointFront" type="Marker2D" parent="." unique_id=19148420]
+position = Vector2(265, 57)
 
 [node name="CloudSpawnPoint" type="Marker2D" parent="." unique_id=1108958541]
 position = Vector2(219, -10)

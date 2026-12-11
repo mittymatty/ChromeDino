@@ -17,7 +17,8 @@ extends Node2D
 @onready var dino: Dino = $Dino
 @onready var dino_spawn: Marker2D = $DinoSpawn
 
-@onready var stego_spawn_point: Marker2D = $StegoSpawnPoint
+@onready var stego_spawn_point_rear: Marker2D = $StegoSpawnPointRear
+@onready var stego_spawn_point_front: Marker2D = $StegoSpawnPointFront
 
 @onready var peace_music: AudioStreamPlayer = $PeaceMusic
 @onready var combat_music: AudioStreamPlayer = $CombatMusic
@@ -111,7 +112,7 @@ func clear_obstacles() -> void:
 func _on_spawn_obstacle_timeout() -> void:
 	spawn_obstacle_timeout.wait_time = randf_range(GameStatus.min_obstacle_interval,GameStatus.max_obstacle_interval)
 	var new_chunk: Node2D = basic_chunks.pick_random().instantiate() if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.CLASSIC else combat_chunks.pick_random().instantiate()
-	new_chunk.global_position = obstacle_spawn_point.global_position if !new_chunk is EnemyDino else stego_spawn_point.global_position
+	new_chunk.global_position = obstacle_spawn_point.global_position if !new_chunk is EnemyDino else (stego_spawn_point_rear.global_position if new_chunk.name == "Stegosaurus" else stego_spawn_point_front.global_position)
 	obstacles_container.add_child(new_chunk)
 
 func _on_spawn_cloud_timeout_timeout() -> void:

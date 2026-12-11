@@ -1,5 +1,14 @@
 [gd_scene format=3 uid="uid://b8ui1hn8nnxt7"]
 
 [ext_resource type="PackedScene" uid="uid://buxfxd7w2oln2" path="res://scenes/enemy_dinos/stegosaurus.tscn" id="1_6csi3"]
+[ext_resource type="Script" uid="uid://du6d5d20jiqsj" path="res://scenes/enemy_dinos/stegosaurus_front.gd" id="2_08rqv"]
 
 [node name="StegosaurusFront" unique_id=1226148067 instance=ExtResource("1_6csi3")]
+script = ExtResource("2_08rqv")
+
+[node name="AnimatedSprite2D" parent="Visuals" parent_id_path=PackedInt32Array(932999418) index="0" unique_id=1625185199]
+scale = Vector2(-1.5, 1.5)
+
+[node name="CollisionPolygon2D" parent="." index="1" unique_id=1511494708]
+position = Vector2(2, 0)
+scale = Vector2(1.5, 1.5)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bc54feje23pmk"
+path="res://.godot/imported/Sucky sound for cacti launcher.mp3-06375ce1954a3bab0de62b097fc11ae3.mp3str"
+
+[deps]
+
+source_file="res://Assets/Game SFX/Sucky sound for cacti launcher.mp3"
+dest_files=["res://.godot/imported/Sucky sound for cacti launcher.mp3-06375ce1954a3bab0de62b097fc11ae3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

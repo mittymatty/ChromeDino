@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bgwtbbpukb1bu"
+path="res://.godot/imported/Not_So_Peaceful_Journey.mp3-9b97f87919819091eff4961831cf0bc9.mp3str"
+
+[deps]
+
+source_file="res://Assets/Game Music/Not_So_Peaceful_Journey.mp3"
+dest_files=["res://.godot/imported/Not_So_Peaceful_Journey.mp3-9b97f87919819091eff4961831cf0bc9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

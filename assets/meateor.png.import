@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://sb4y8o764o3u"
-path="res://.godot/imported/meateor.png-8d5987170bdd6c8682ff9a7afdff2621.ctex"
+path="res://.godot/imported/meateor.png-2129ce8fdf274e524d191057cc41f714.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/meateor.png"
-dest_files=["res://.godot/imported/meateor.png-8d5987170bdd6c8682ff9a7afdff2621.ctex"]
+source_file="res://Assets/meateor.png"
+dest_files=["res://.godot/imported/meateor.png-2129ce8fdf274e524d191057cc41f714.ctex"]
 
 [params]
 

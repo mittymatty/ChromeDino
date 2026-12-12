@@ -24,6 +24,12 @@ font_size = 25
 outline_size = 15
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_hk0ve"]
+font = ExtResource("1_sq0em")
+font_size = 40
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="Animation" id="Animation_sq0em"]
 length = 0.001
 tracks/0/type = "value"
@@ -73,6 +79,42 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MarginContainer/Win:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MarginContainer/Win:offset_transform_scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MarginContainer/Win:offset_transform_rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2617994]
 }
 
 [sub_resource type="Animation" id="Animation_1i64n"]
@@ -134,12 +176,52 @@ tracks/1/keys = {
 "values": [0.0, 0.034906585, -0.05235987755982989, 0.0]
 }
 
+[sub_resource type="Animation" id="Animation_8qcbp"]
+resource_name = "show_win"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/Win:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.095193066),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/Win:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5, 5), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/Win:offset_transform_rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.11475328),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.08726646259971647]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_najyh"]
 _data = {
 &"RESET": SubResource("Animation_sq0em"),
 &"hide_jump_to_start": SubResource("Animation_1i64n"),
 &"hide_required_score_bar": SubResource("Animation_hk0ve"),
-&"show_game_over": SubResource("Animation_najyh")
+&"show_game_over": SubResource("Animation_najyh"),
+&"show_win": SubResource("Animation_8qcbp")
 }
 
 [node name="GameUI" type="Control" unique_id=2047544328]
@@ -220,6 +302,17 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "JUMP TO START"
 label_settings = SubResource("LabelSettings_sq0em")
+horizontal_alignment = 1
+
+[node name="Win" type="Label" parent="MarginContainer" unique_id=1175937101]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_rotation = 0.2617994
+text = "YOU SURVIVED THE EXTINCTION OF THE
+CHROME DINOSAURS!"
+label_settings = SubResource("LabelSettings_hk0ve")
 horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=698710786]

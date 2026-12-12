@@ -26,6 +26,9 @@ extends Node2D
 
 const CLOUD = preload("uid://jkdlgp08b8mr")
 const CACTI_LAUNCHER = preload("uid://b3ia6qsbdebxh")
+const LANDED_UFO = preload("uid://d0ysx0y4fqcb2")
+
+var can_present_ufo: bool = true
 
 signal reached_needed_score
 
@@ -57,14 +60,27 @@ func start_game () -> void:
 	
 	if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.CLASSIC:
 		await reached_needed_score
+		SignalBus.send_meteor.emit()
 		spawn_obstacle_timeout.stop()
-		await get_tree().create_timer(3.0).timeout
+		kill_obstacles()
 		present_cacti_launcher()
 		await SignalBus.gamemode_changed
 		enter_combat_phase()
 
+func present_ufo () -> void:
+	GameStatus.score_per_sec = 0.0
+	spawn_obstacle_timeout.stop()
+	kill_obstacles()
+	var slow_down_tween: Tween = create_tween()
+	slow_down_tween.tween_property(GameStatus, "movement_speed", -100.0, 3.0)
+	await slow_down_tween.finished
+	var new_ufo: Area2D = LANDED_UFO.instantiate()
+	new_ufo.global_position = obstacle_spawn_point.global_position
+	obstacles_container.add_child(new_ufo)
+	await SignalBus.entered_ufo
+	GameStatus.movement_speed = 0.0
+
 func present_cacti_launcher () -> void:
-	SignalBus.send_meteor.emit()
 	await get_tree().create_timer(4.0).timeout
 	if GameStatus.current_dino_state != GameStatus.DINO_STATE.ALIVE : return
 	var slow_down_tween: Tween = create_tween()
@@ -86,7 +102,7 @@ func enter_combat_phase () -> void:
 
 func on_enemy_defeated () -> void:
 	score_sound.play()
-	GameStatus.score += 200.0
+	GameStatus.score += 300.0
 
 func dino_hurt () -> void:
 	spawn_obstacle_timeout.stop()
@@ -102,12 +118,18 @@ func _process(delta: float) -> void:
 	
 	if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.CLASSIC and GameStatus.score >= GameStatus.change_phase_score:
 		reached_needed_score.emit()
+	
+	if GameStatus.score >= GameStatus.ufo_spawn_score and can_present_ufo:
+		can_present_ufo = false
+		present_ufo()
 
 func shift_obstacles_and_map(delta: float) -> void:
 	for obstacle: Node2D in get_tree().get_nodes_in_group("obstacles"):
-		obstacle.global_position.x += GameStatus.movement_speed * delta
+			obstacle.global_position.x += GameStatus.movement_speed * delta
+	
 	for cloud: Node2D in get_tree().get_nodes_in_group("clouds"):
 		cloud.global_position.x += GameStatus.movement_speed * delta * 0.25
+	
 	ground.scroll_offset.x += GameStatus.movement_speed * delta
 	mountains.scroll_offset.x += GameStatus.movement_speed * delta * 0.1
 
@@ -116,6 +138,12 @@ func clear_obstacles() -> void:
 		obstacle.queue_free()
 	for enemy: Node2D in get_tree().get_nodes_in_group("enemy_dinos"):
 		enemy.queue_free()
+
+func kill_obstacles () -> void:
+	for obstacle: Obstacle in get_tree().get_nodes_in_group("obstacles"):
+		obstacle.destroy()
+	for enemy: EnemyDino in get_tree().get_nodes_in_group("enemy_dinos"):
+		enemy.die()
 
 func _on_spawn_obstacle_timeout() -> void:
 	spawn_obstacle_timeout.wait_time = randf_range(GameStatus.min_obstacle_interval,GameStatus.max_obstacle_interval)

@@ -391,7 +391,7 @@ polygon = PackedVector2Array(14, -11, 14, -4, 3, 16, -5, 16, -12, -1, 1, -11)
 
 [node name="CollectionBox" type="Area2D" parent="." unique_id=1766931733]
 collision_layer = 0
-collision_mask = 16
+collision_mask = 48
 monitorable = false
 
 [node name="Yup" type="CollisionPolygon2D" parent="CollectionBox" unique_id=84552801]

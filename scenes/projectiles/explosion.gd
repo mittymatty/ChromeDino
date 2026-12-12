@@ -12,6 +12,7 @@ func _physics_process(delta: float) -> void:
 	scan(delta)
 
 func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
+	SignalBus.add_camera_trauma.emit(0.1)
 	queue_free()
 
 func _ready() -> void:

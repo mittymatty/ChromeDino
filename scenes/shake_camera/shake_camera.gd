@@ -4,7 +4,7 @@ class_name ShakeCamera2D extends Camera2D
 @export var targets: Array[Node2D]
 
 @export_subgroup("Shake Configuration")
-@export var decay: float = 0.5  # How quickly the shaking stops [0, 1].
+@export var decay: float = 0.25  # How quickly the shaking stops [0, 1].
 @export var max_trauma_offset: Vector2 = Vector2(10.0,10.0)  # Maximum hor/ver shake in pixels.
 @export var max_roll: float = 0.1  # Maximum rotation in radians (use sparingly).
 
@@ -55,15 +55,16 @@ func get_max_player_distance():
 func _process(delta):
 	if targets.size() > 0:
 		global_position = get_average_position_of_targets()
-		offset = base_offset + trauma_offset
 		if auto_zoom:
 			zoom = get_necessary_zoom()
 	if trauma:
+		offset = base_offset + trauma_offset
 		trauma = max(trauma - decay * delta, 0)
 		shake()
 
 func _ready():
 	randomize()
+	SignalBus.add_camera_trauma.connect(add_trauma)
 	if !position_smoothing_enabled: return # Prevents the initial speedy camera pan
 	position_smoothing_enabled = false
 	global_position = targets.front().global_position if targets.front() else Vector2.ZERO

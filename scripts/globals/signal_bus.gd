@@ -11,3 +11,9 @@ signal gamemode_changed
 signal enemy_defeated
 
 signal send_meteor
+
+signal add_camera_trauma (amount: float)
+
+signal entered_ufo
+
+signal game_win

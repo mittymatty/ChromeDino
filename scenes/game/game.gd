@@ -57,13 +57,15 @@ func start_game () -> void:
 	
 	if GameStatus.current_gameplay_state == GameStatus.GAMEPLAY_STATE.CLASSIC:
 		await reached_needed_score
+		spawn_obstacle_timeout.stop()
+		await get_tree().create_timer(3.0).timeout
 		present_cacti_launcher()
 		await SignalBus.gamemode_changed
 		enter_combat_phase()
 
 func present_cacti_launcher () -> void:
-	spawn_obstacle_timeout.stop()
-	await get_tree().create_timer(3.0).timeout
+	SignalBus.send_meteor.emit()
+	await get_tree().create_timer(4.0).timeout
 	if GameStatus.current_dino_state != GameStatus.DINO_STATE.ALIVE : return
 	var slow_down_tween: Tween = create_tween()
 	slow_down_tween.tween_property(GameStatus, "movement_speed", -100.0, 3.0)

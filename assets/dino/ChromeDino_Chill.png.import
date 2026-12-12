@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4p8kfply0onc"
-path="res://.godot/imported/ChromeDino_Chill.png-692004a9259ef919795d91c48b257bf0.ctex"
+path="res://.godot/imported/ChromeDino_Chill.png-f7dc26aa718c7d6bb5f522f1ea2c482f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/dino/ChromeDino_Chill.png"
-dest_files=["res://.godot/imported/ChromeDino_Chill.png-692004a9259ef919795d91c48b257bf0.ctex"]
+source_file="res://assets/dino/ChromeDino_Chill.png"
+dest_files=["res://.godot/imported/ChromeDino_Chill.png-f7dc26aa718c7d6bb5f522f1ea2c482f.ctex"]
 
 [params]
 

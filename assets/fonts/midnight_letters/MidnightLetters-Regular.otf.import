@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://doairm0g5mtnq"
-path="res://.godot/imported/MidnightLetters-Regular.otf-6a5ab440666637c57cfd7206d4cdb093.fontdata"
+path="res://.godot/imported/MidnightLetters-Regular.otf-f7648031d246b3b795721538663e2cf5.fontdata"
 
 [deps]
 
-source_file="res://Assets/fonts/midnight_letters/MidnightLetters-Regular.otf"
-dest_files=["res://.godot/imported/MidnightLetters-Regular.otf-6a5ab440666637c57cfd7206d4cdb093.fontdata"]
+source_file="res://assets/fonts/midnight_letters/MidnightLetters-Regular.otf"
+dest_files=["res://.godot/imported/MidnightLetters-Regular.otf-f7648031d246b3b795721538663e2cf5.fontdata"]
 
 [params]
 

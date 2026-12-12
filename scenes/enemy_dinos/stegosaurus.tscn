@@ -82,7 +82,7 @@ flip_h = true
 [node name="CollisionPolygon2D" parent="." index="1" unique_id=1511494708]
 position = Vector2(-5.0000005, 0)
 scale = Vector2(-1.5, 1.5)
-polygon = PackedVector2Array(-21, 3, -21, -2, -1, -9, 14, 1, 9, 12, -13, 12)
+polygon = PackedVector2Array(-18.666668, 2.6666667, -18.666668, -2, -1, -9, 14, 1, 9, 12, -13, 12)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." index="3" unique_id=11889958]
 position = Vector2(0, 8)

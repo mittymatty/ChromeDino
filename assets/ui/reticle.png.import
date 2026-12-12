@@ -2,25 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca633h4ft1ubn"
-<<<<<<< HEAD:assets/ui/Sprite-0005.png.import
-path="res://.godot/imported/Sprite-0005.png-771ddb866909f7d94f3b36608cf4b44e.ctex"
-=======
+uid="uid://cudi4d0xa1yst"
 path="res://.godot/imported/reticle.png-9dfbea044a5b4901afa917d16e86e0be.ctex"
->>>>>>> b0ee2f1b456ae0ba717489dade77653943a50b26:assets/ui/reticle.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<< HEAD:assets/ui/Sprite-0005.png.import
-source_file="res://Assets/ui/Sprite-0005.png"
-dest_files=["res://.godot/imported/Sprite-0005.png-771ddb866909f7d94f3b36608cf4b44e.ctex"]
-=======
 source_file="res://assets/ui/reticle.png"
 dest_files=["res://.godot/imported/reticle.png-9dfbea044a5b4901afa917d16e86e0be.ctex"]
->>>>>>> b0ee2f1b456ae0ba717489dade77653943a50b26:assets/ui/reticle.png.import
 
 [params]
 

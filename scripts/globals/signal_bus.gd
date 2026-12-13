@@ -6,6 +6,8 @@ signal hit_hazard
 
 signal start_game
 
+signal spawned_launcher
+
 signal gamemode_changed
 
 signal enemy_defeated

@@ -86,10 +86,10 @@ func present_cacti_launcher () -> void:
 	var slow_down_tween: Tween = create_tween()
 	slow_down_tween.tween_property(GameStatus, "movement_speed", -100.0, 3.0)
 	await slow_down_tween.finished
-	
 	var cacti_launcher: Node2D = CACTI_LAUNCHER.instantiate()
 	cacti_launcher.global_position = obstacle_spawn_point.global_position
 	obstacles_container.add_child(cacti_launcher)
+	SignalBus.spawned_launcher.emit()
 
 func enter_combat_phase () -> void:
 	var speed_up_tween: Tween = create_tween()

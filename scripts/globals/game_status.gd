@@ -8,8 +8,8 @@ var current_dino_state: DINO_STATE = DINO_STATE.IDLE
 
 var score: float = 0.0
 var score_per_sec: float = 40.0
-var change_phase_score: float = 500.0 #1111.0
-var ufo_spawn_score: float = 1400.0 #25000.0
+var change_phase_score: float = 1000.0 #1111.0
+var ufo_spawn_score: float = 15000.0 #25000.0
 
 var movement_speed: float = -185.0
 

@@ -7,6 +7,7 @@ class_name Dino extends CharacterBody2D
 
 @onready var launcher: Sprite2D = $Launcher
 
+@onready var pickup_launcher_sound: AudioStreamPlayer2D = $PickupLauncherSound
 @onready var jump_sound: AudioStreamPlayer2D = $JumpSound
 @onready var die_sound: AudioStreamPlayer2D = $DieSound
 
@@ -61,8 +62,8 @@ func handle_gravity (delta: float) -> void:
 		velocity = Vector2.ZERO
 
 func handle_gun (delta: float) -> void:
-	var is_attack_held: bool = Input.is_action_pressed("Shoot")
-	gun_component.handle_gun(delta, get_global_mouse_position(),is_attack_held,false)
+	var is_attack_held: bool = Input.is_action_just_pressed("Shoot")
+	gun_component.handle_gun(delta, get_global_mouse_position(),is_attack_held and visible,false)
 
 func _physics_process(delta: float) -> void: # Called basically very frame
 	
@@ -97,6 +98,7 @@ func _on_collection_box_area_entered(area: Area2D) -> void:
 		launcher.visible = true
 		GameStatus.current_gameplay_state = GameStatus.GAMEPLAY_STATE.COMBAT
 		SignalBus.gamemode_changed.emit()
+		pickup_launcher_sound.play()
 	else: #It IS a UFO
 		SignalBus.entered_ufo.emit()
-		modulate = Color("ffffff00")
+		visible = false

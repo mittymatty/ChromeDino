@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dyet1maiyvgvo"]
 
 [ext_resource type="Script" uid="uid://cwbkmasljsfhc" path="res://scenes/game/game.gd" id="1_0sr1o"]
-[ext_resource type="Texture2D" uid="uid://cntu8pd5tx7qw" path="res://assets/environment/SideScrollerMap.png" id="2_kelw5"]
+[ext_resource type="Texture2D" uid="uid://cntu8pd5tx7qw" path="res://Assets/environment/SideScrollerMap.png" id="2_kelw5"]
 [ext_resource type="PackedScene" uid="uid://dtasb2yt7awb4" path="res://scenes/obstacles/cactus_chunk_1.tscn" id="2_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://cb0ek86llb8d0" path="res://scenes/obstacles/cactus_chunk_2.tscn" id="3_5i0tg"]
 [ext_resource type="PackedScene" uid="uid://b1gy5ww85jtx3" path="res://scenes/dino/dino.tscn" id="3_lfrn8"]
@@ -10,13 +10,14 @@
 [ext_resource type="PackedScene" uid="uid://chb4563mn2h1v" path="res://scenes/game_ui/game_ui.tscn" id="5_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://gyvgpwff2bf7" path="res://scenes/obstacles/cactus_chunk_5.tscn" id="6_2a8rs"]
 [ext_resource type="PackedScene" uid="uid://ld0ck77c5h1b" path="res://scenes/obstacles/ptero_chunk_1.tscn" id="7_4j704"]
-[ext_resource type="AudioStream" uid="uid://c7h0kisitmhd3" path="res://assets/music/Peaceful Journer.mp3" id="8_5jirj"]
+[ext_resource type="AudioStream" uid="uid://c7h0kisitmhd3" path="res://Assets/music/Peaceful Journer.mp3" id="8_5jirj"]
 [ext_resource type="PackedScene" uid="uid://ddn6by0tclct3" path="res://scenes/obstacles/ptero_chunk_2.tscn" id="8_5v6r0"]
 [ext_resource type="PackedScene" uid="uid://b8ui1hn8nnxt7" path="res://scenes/enemy_dinos/stegosaurus_front.tscn" id="9_3xj4h"]
-[ext_resource type="Texture2D" uid="uid://bv04n2qrcf55l" path="res://assets/environment/white.png" id="9_kp23o"]
-[ext_resource type="AudioStream" uid="uid://jnvtk5gygtbm" path="res://assets/music/Not_So_Peaceful_Journey.mp3" id="9_vaxfo"]
-[ext_resource type="Texture2D" uid="uid://droj0317g8208" path="res://assets/environment/Background.png" id="11_ftsea"]
-[ext_resource type="AudioStream" uid="uid://dv3ixmxal61lt" path="res://assets/sfx/score.mp3" id="11_pg2xm"]
+[ext_resource type="Texture2D" uid="uid://bv04n2qrcf55l" path="res://Assets/environment/white.png" id="9_kp23o"]
+[ext_resource type="AudioStream" uid="uid://jnvtk5gygtbm" path="res://Assets/music/Not_So_Peaceful_Journey.mp3" id="9_vaxfo"]
+[ext_resource type="Texture2D" uid="uid://bio6jqbsa8kgc" path="res://Assets/environment/Untitled design (12).png" id="11_8b66f"]
+[ext_resource type="Texture2D" uid="uid://droj0317g8208" path="res://Assets/environment/Background.png" id="11_ftsea"]
+[ext_resource type="AudioStream" uid="uid://dv3ixmxal61lt" path="res://Assets/sfx/score.mp3" id="11_pg2xm"]
 [ext_resource type="PackedScene" uid="uid://buxfxd7w2oln2" path="res://scenes/enemy_dinos/stegosaurus.tscn" id="15_otnwt"]
 [ext_resource type="PackedScene" uid="uid://cs8uudgt3h16b" path="res://scenes/meteor/meteor.tscn" id="17_gc57s"]
 [ext_resource type="PackedScene" uid="uid://d2kc6sld3faxw" path="res://scenes/game_ui/reticle.tscn" id="18_uyinl"]
@@ -29,6 +30,14 @@ script = ExtResource("1_0sr1o")
 basic_chunks = Array[PackedScene]([ExtResource("2_lfrn8"), ExtResource("3_5i0tg"), ExtResource("4_bdhmt"), ExtResource("5_87uf6"), ExtResource("6_2a8rs"), ExtResource("7_4j704")])
 combat_chunks = Array[PackedScene]([ExtResource("3_5i0tg"), ExtResource("4_bdhmt"), ExtResource("5_87uf6"), ExtResource("6_2a8rs"), ExtResource("7_4j704"), ExtResource("8_5v6r0"), ExtResource("15_otnwt"), ExtResource("9_3xj4h")])
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=896544902]
+offset_left = -4862.0
+offset_top = -135.0
+offset_right = 6949.0
+offset_bottom = 251.0
+texture = ExtResource("11_8b66f")
+expand_mode = 1
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=257511394]
 
 [node name="GameUI" parent="UI" unique_id=2047544328 instance=ExtResource("5_lfrn8")]
@@ -39,13 +48,11 @@ stream = ExtResource("11_pg2xm")
 [node name="PeaceMusic" type="AudioStreamPlayer" parent="." unique_id=643838208]
 stream = ExtResource("8_5jirj")
 volume_db = -6.0
-bus = &"Music"
 parameters/looping = true
 
 [node name="CombatMusic" type="AudioStreamPlayer" parent="." unique_id=68748886]
 stream = ExtResource("9_vaxfo")
 volume_db = -6.0
-bus = &"Music"
 parameters/looping = true
 
 [node name="SpawnObstacleTimeout" type="Timer" parent="." unique_id=1821670791]

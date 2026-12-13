@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://bslftslijmv32"
-path="res://.godot/imported/Worst_Dino_Noise_Ever.mp3-049efafeaefc1f088114676a1bad8c8e.mp3str"
+path="res://.godot/imported/Worst_Dino_Noise_Ever.mp3-582a634ef0dc8a55133dd223654672d2.mp3str"
 
 [deps]
 
-source_file="res://assets/sfx/Worst_Dino_Noise_Ever.mp3"
-dest_files=["res://.godot/imported/Worst_Dino_Noise_Ever.mp3-049efafeaefc1f088114676a1bad8c8e.mp3str"]
+source_file="res://Assets/sfx/Worst_Dino_Noise_Ever.mp3"
+dest_files=["res://.godot/imported/Worst_Dino_Noise_Ever.mp3-582a634ef0dc8a55133dd223654672d2.mp3str"]
 
 [params]
 

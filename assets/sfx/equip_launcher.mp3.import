@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://cviynhbbcm8vm"
-path="res://.godot/imported/equip_launcher.mp3-23472ab3aff82b8d9f9e5fc095e04f86.mp3str"
+path="res://.godot/imported/equip_launcher.mp3-2144e07fd5e38822dbef9b607c87657d.mp3str"
 
 [deps]
 
-source_file="res://assets/sfx/equip_launcher.mp3"
-dest_files=["res://.godot/imported/equip_launcher.mp3-23472ab3aff82b8d9f9e5fc095e04f86.mp3str"]
+source_file="res://Assets/sfx/equip_launcher.mp3"
+dest_files=["res://.godot/imported/equip_launcher.mp3-2144e07fd5e38822dbef9b607c87657d.mp3str"]
 
 [params]
 

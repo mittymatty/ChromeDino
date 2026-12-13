@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://nhc8nmhy3kcs"
-path="res://.godot/imported/victory.mp3-a0117fcddbc639b400445d73f6e557c4.mp3str"
+path="res://.godot/imported/victory.mp3-68102983721cca7de778795691209ee3.mp3str"
 
 [deps]
 
-source_file="res://assets/sfx/victory.mp3"
-dest_files=["res://.godot/imported/victory.mp3-a0117fcddbc639b400445d73f6e557c4.mp3str"]
+source_file="res://Assets/sfx/victory.mp3"
+dest_files=["res://.godot/imported/victory.mp3-68102983721cca7de778795691209ee3.mp3str"]
 
 [params]
 

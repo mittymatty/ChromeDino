@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://ckeduecslclvl"
-path="res://.godot/imported/cacti_launcher_pop_sound.mp3-83bc92245657ceb1ff0b15db195335f7.mp3str"
+path="res://.godot/imported/cacti_launcher_pop_sound.mp3-a87393fe44f55f5bfa5669a98b5e9cdc.mp3str"
 
 [deps]
 
-source_file="res://assets/sfx/cacti_launcher_pop_sound.mp3"
-dest_files=["res://.godot/imported/cacti_launcher_pop_sound.mp3-83bc92245657ceb1ff0b15db195335f7.mp3str"]
+source_file="res://Assets/sfx/cacti_launcher_pop_sound.mp3"
+dest_files=["res://.godot/imported/cacti_launcher_pop_sound.mp3-a87393fe44f55f5bfa5669a98b5e9cdc.mp3str"]
 
 [params]
 

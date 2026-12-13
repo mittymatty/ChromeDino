@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://c7h0kisitmhd3"
-path="res://.godot/imported/Peaceful Journer.mp3-c2fc61d8dfb327c883ff92efb67bc37a.mp3str"
+path="res://.godot/imported/Peaceful Journer.mp3-ed40da4776fe9b36a77a2f26a5a8fe4d.mp3str"
 
 [deps]
 
-source_file="res://assets/music/Peaceful Journer.mp3"
-dest_files=["res://.godot/imported/Peaceful Journer.mp3-c2fc61d8dfb327c883ff92efb67bc37a.mp3str"]
+source_file="res://Assets/music/Peaceful Journer.mp3"
+dest_files=["res://.godot/imported/Peaceful Journer.mp3-ed40da4776fe9b36a77a2f26a5a8fe4d.mp3str"]
 
 [params]
 

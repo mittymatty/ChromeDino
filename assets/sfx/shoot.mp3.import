@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://bksf42i4dcpvt"
-path="res://.godot/imported/shoot.mp3-c67df2303403bd3114cbd1d598fef8ea.mp3str"
+path="res://.godot/imported/shoot.mp3-d1068ef35f72d0bbd8bb975b11e74ebd.mp3str"
 
 [deps]
 
-source_file="res://assets/sfx/shoot.mp3"
-dest_files=["res://.godot/imported/shoot.mp3-c67df2303403bd3114cbd1d598fef8ea.mp3str"]
+source_file="res://Assets/sfx/shoot.mp3"
+dest_files=["res://.godot/imported/shoot.mp3-d1068ef35f72d0bbd8bb975b11e74ebd.mp3str"]
 
 [params]
 

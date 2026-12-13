@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2u5o6f41472l"
-path="res://.godot/imported/Cactus2.png-9f160e665f98e6086303f06bde746a5a.ctex"
+path="res://.godot/imported/Cactus2.png-fbb4003be19061dc7ad548b5920cb632.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cacti/Cactus2.png"
-dest_files=["res://.godot/imported/Cactus2.png-9f160e665f98e6086303f06bde746a5a.ctex"]
+source_file="res://Assets/cacti/Cactus2.png"
+dest_files=["res://.godot/imported/Cactus2.png-fbb4003be19061dc7ad548b5920cb632.ctex"]
 
 [params]
 

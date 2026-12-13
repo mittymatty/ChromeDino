@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyqq0souw2ogb"
-path="res://.godot/imported/wonky_progress_back.png-8be439d20ba20266bb595a050d648523.ctex"
+path="res://.godot/imported/wonky_progress_back.png-23847f9370b587e34da92e8757b0fda2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/wonky_progress_back.png"
-dest_files=["res://.godot/imported/wonky_progress_back.png-8be439d20ba20266bb595a050d648523.ctex"]
+source_file="res://Assets/ui/wonky_progress_back.png"
+dest_files=["res://.godot/imported/wonky_progress_back.png-23847f9370b587e34da92e8757b0fda2.ctex"]
 
 [params]
 

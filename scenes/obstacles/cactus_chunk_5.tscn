@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gyvgpwff2bf7"]
 
 [ext_resource type="PackedScene" uid="uid://bokawuun2xrnf" path="res://scenes/obstacles/obstacle_base.tscn" id="1_mx2lb"]
-[ext_resource type="Texture2D" uid="uid://c8ueni454vj5l" path="res://assets/cacti/Cactus1.png" id="2_hhi1e"]
+[ext_resource type="Texture2D" uid="uid://bvm0oqbf2wo7w" path="res://assets/cacti/Cactus0.png" id="2_mx2lb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gr2mq"]
 size = Vector2(34, 27)
@@ -15,7 +15,7 @@ collision_layer = 10
 [node name="Sprite2D" parent="Visuals" parent_id_path=PackedInt32Array(559813515) index="0" unique_id=697804944]
 position = Vector2(0, -24)
 scale = Vector2(1.5, 1.5)
-texture = ExtResource("2_hhi1e")
+texture = ExtResource("2_mx2lb")
 
 [node name="Hitbox" parent="." index="2" unique_id=1371726405]
 position = Vector2(0, -13.5)

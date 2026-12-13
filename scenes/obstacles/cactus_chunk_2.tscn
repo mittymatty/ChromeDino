@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bokawuun2xrnf" path="res://scenes/obstacles/obstacle_base.tscn" id="1_f7yj3"]
 [ext_resource type="Texture2D" uid="uid://b2u5o6f41472l" path="res://assets/cacti/Cactus2.png" id="2_3gr4u"]
-[ext_resource type="Texture2D" uid="uid://c8ueni454vj5l" path="res://assets/cacti/Cactus1.png" id="3_bwfqg"]
+[ext_resource type="Texture2D" uid="uid://bvm0oqbf2wo7w" path="res://assets/cacti/Cactus0.png" id="3_f7yj3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ih6vd"]
 size = Vector2(21, 27)
@@ -19,7 +19,7 @@ texture = ExtResource("2_3gr4u")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Visuals" parent_id_path=PackedInt32Array(559813515) index="1" unique_id=799422095]
 position = Vector2(16, -16)
-texture = ExtResource("3_bwfqg")
+texture = ExtResource("3_f7yj3")
 flip_h = true
 
 [node name="VisibleOnScreenNotifier2D" parent="." index="1" unique_id=1695499200]
